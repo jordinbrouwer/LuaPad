@@ -23,6 +23,12 @@ function U.Percent(state)
   if type(state.value) == "number" and type(state.max) == "number" and state.max > 0 then return state.value / state.max * 100 end
 end
 
+function U.Version()
+  local meta = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
+  local ok, v = pcall(function() return meta and meta("LuaPad", "Version") end)
+  return ok and v ~= "" and v or nil
+end
+
 function U.Blank(v) return strtrim(tostring(v or "")) == "" end
 
 -- An edit box gives a typed | back as ||.

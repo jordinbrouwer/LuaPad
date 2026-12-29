@@ -68,13 +68,14 @@ for i, section in ipairs(NEWS) do
   lines[#lines + 1] = UI.Text { section[1], size = "head", least = 14, gap = i > 1 and 14 or 0 }
   for _, item in ipairs(section[2]) do lines[#lines + 1] = UI.Text { item, wrap = true, bullet = true, least = 14, x = 12, gap = 4 } end
 end
-UI.Page("whatsnew", { title = "What's new", alone = true, UI.Scroll(lines) })
+local from
+UI.Page("whatsnew", { title = "What's new", alone = true, enter = function(screen) from = screen end,
+  back = function() if from then W.Show(from) else W.OpenSelected() end end, UI.Scroll(lines) })
 
 LP.WhatsNew = {
   CheckOnOpen = function()
-    local meta = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
-    local ok, v = pcall(function() return meta and meta("LuaPad", "Version") end)
-    if not ok or not v or v == "" then return end
+    local v = LP.Util.Version()
+    if not v then return end
     local db = LuaPadDB
     if not db or db.seenVersion == v then return end
     local fresh = db.seenVersion == ""

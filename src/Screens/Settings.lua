@@ -190,10 +190,12 @@ end
 local function IsLine(page) return page.line end
 local function IsPage(page) return not page.line end
 local LINE_H, navH = 13, K.ITEM_H
+-- The build fills in the number: a copy straight from the code has none.
+local function Version() return ((LP.Util.Version() or ""):gsub("^@.*", "dev")) end
 local function Nav()
   local list, n, lines = Pages(), 0, 0
   for _, page in ipairs(list) do if page.line then lines = lines + 1 else n = n + 1 end end
-  navH = math.min(K.ITEM_H, math.max(19, (root:GetHeight() - lines * LINE_H) / n))
+  navH = math.min(K.ITEM_H, math.max(19, (root:GetHeight() - K.ITEM_H - lines * LINE_H) / n))
   return list
 end
 
@@ -207,7 +209,7 @@ UI.Page("settings", { title = "Settings", alone = true, ref = function(f) root =
     UI.Input { w = 150, hint = "Search", ref = function(f) search = f end },
   },
   UI.Row { grow = true, tall = true, gap = 8,
-    UI.Each { w = 144, items = Nav, row = UI.Row { h = function(page) return page.line and LINE_H or navH end, pad = 8, tip = function(page) return page.tip end,
+    UI.Col { w = 144, UI.Each { grow = true, w = 144, items = Nav, row = UI.Row { h = function(page) return page.line and LINE_H or navH end, pad = 8, tip = function(page) return page.tip end,
       chosen = Chosen, off = IsLine, onClick = function(page) Go(page.value) end,
       UI.Line { grow = true, x = -8, show = IsLine },
       UI.Text { function(page) return page.label end, show = IsPage,
@@ -215,6 +217,10 @@ UI.Page("settings", { title = "Settings", alone = true, ref = function(f) root =
       UI.Space { grow = true, show = IsPage },
       UI.Text { function(page) return page.count end, color = function(page) return page.color or C.red end },
       UI.Space { w = 8, show = IsPage },
+    } }, UI.Row { h = K.ITEM_H, pad = 8, padEnd = 8, onClick = function() W.Show("whatsnew", "settings") end,
+      UI.Text { "What's new", color = C.dim },
+      UI.Space { grow = true },
+      UI.Text { Version, color = C.dim },
     } },
     UI.Line { gap = 8 },
     UI.Scroll { grow = true, gap = 15, key = function() return cat end,

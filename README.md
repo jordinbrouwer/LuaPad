@@ -136,7 +136,7 @@ You can change all of this in `Settings` > `Safety and startup`.
 
 ## Settings
 
-The button at the top right opens the settings, with a search box. By default you see the options you need most; `Options shown` > `All` shows the rest. `Theme` gives LuaPad other colours.
+The button at the top right opens the settings, with a search box. By default you see the options you need most; `Options shown` > `All` shows the rest. `Theme` gives LuaPad other colours. At the bottom of the menu on the left you see which version you have; click it to read what is new.
 
 Some parts have a switch. A part that is off does not run, and you don't see it anywhere.
 

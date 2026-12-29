@@ -57,11 +57,9 @@ function L.JumpToError() if errLineNow then L.CE().GotoLine(errLineNow) end end
 
 local function CopyError()
   if not errTextNow then return end
-  local meta = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
-  local version = meta and meta("LuaPad", "Version") or "?"
   L.console:Show()
   W.screens.lua.Refresh()
-  L.console.copy:SetText(("%s, %s\nLuaPad %s"):format(L.snippet.name or "?", errTextNow, version))
+  L.console.copy:SetText(("%s, %s\nLuaPad %s"):format(L.snippet.name or "?", errTextNow, LP.Util.Version() or "?"))
   L.console.copyBox:Show()
   L.console.copy:SetFocus()
   L.console.copy:HighlightText()
