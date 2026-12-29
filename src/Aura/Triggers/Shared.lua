@@ -69,6 +69,15 @@ function T.SpellInfo(spell)
   end
 end
 
+-- The game only knows the names of your own spells, but every spell by its number.
+function T.KnownInfo(spell)
+  local name, icon = T.SpellInfo(spell)
+  if icon or spell == nil then return name, icon end
+  local id = next((LP.Aura.Container.Ids({ names = spell })))
+  if id then return T.SpellInfo(id) end
+  return name, icon
+end
+
 local function SpellId(spell)
   local id = tonumber(spell)
   if id then return id end

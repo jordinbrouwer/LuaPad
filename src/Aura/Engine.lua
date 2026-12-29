@@ -15,7 +15,7 @@ local function Sample(cfg, seconds, loop)
   local name, icon
   if t.type == "aura" then
     local first = Triggers.List(t.names)[1]
-    name, icon = Triggers.SpellInfo(first)
+    name, icon = Triggers.KnownInfo(first)
     name = name or (type(first) == "string" and first or nil)
   elseif t.type == "cooldown" or t.type == "cdm" then
     name, icon = Triggers.SpellInfo(tonumber(t.spell) or t.spell)
@@ -25,7 +25,7 @@ local function Sample(cfg, seconds, loop)
     name, icon = Triggers.SpellInfo(Triggers.List(t.spells)[1])
   end
   local def = LP.Builder.Find(LP.Builder.TRIGGER_TYPES, t.type)
-  return { active = true, name = name or (def and def.label) or "Snippet", icon = icon, stacks = 3,
+  return { active = true, inactive = t.type == "aura" and t.when == "missing", name = name or (def and def.label) or "Snippet", icon = icon, stacks = 3,
     expires = GetTime() + seconds, duration = math.max(seconds, 20), value = 65, max = 100, percent = 65, loop = loop }
 end
 

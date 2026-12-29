@@ -9,13 +9,7 @@ local iconCache = {}
 
 local function WatchedIcon(name)
   if iconCache[name] == nil then
-    local T = LP.Aura.Triggers
-    local ok, _, icon = pcall(T.SpellInfo, tonumber(name) or name)
-    if not (ok and icon) then
-      -- the game only knows the names of your own spells, but every spell by its number
-      local found, ids = pcall(LP.Aura.Container.Ids, { names = name })
-      ok, _, icon = pcall(T.SpellInfo, found and next(ids) or nil)
-    end
+    local ok, _, icon = pcall(LP.Aura.Triggers.KnownInfo, tonumber(name) or name)
     iconCache[name] = ok and icon ~= List.NO_ICON and icon or false
   end
   return iconCache[name] or nil

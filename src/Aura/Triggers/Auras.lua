@@ -195,7 +195,7 @@ local function CountOk(t, n)
 end
 
 local function AuraName(names)
-  local name, icon = T.SpellInfo(names[1])
+  local name, icon = T.KnownInfo(names[1])
   return name or (type(names[1]) == "string" and names[1] or nil), icon
 end
 
@@ -232,6 +232,7 @@ local function AuraState(t, s, names)
   if t.when == "missing" then
     local missing = s.total - s.have
     st.active, st.name, st.icon, st.units = missing > 0 and CountOk(t, missing), name, icon, missing
+    st.inactive = true
     st.unit, st.unitName = s.missing, s.missing and Plain(UnitName(s.missing))
     return st
   end
@@ -251,7 +252,7 @@ local function AuraClones(t, mem, names)
   for _, u in ipairs(mem.list) do
     local r = mem.per[u]
     if t.when == "missing" then
-      if r == false then out[u] = { active = true, name = name, icon = icon, unit = u, unitName = Plain(UnitName(u)) } end
+      if r == false then out[u] = { active = true, inactive = true, name = name, icon = icon, unit = u, unitName = Plain(UnitName(u)) } end
     elseif type(r) == "table" then
       if many then
         out[u] = FromData({ active = true }, r.data, u, name, icon)
