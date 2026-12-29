@@ -121,7 +121,7 @@ function Container.Why(cfg, i, snippet)
   if auras > 1 or #cfg.triggers > 1 and cfg.activation ~= "all" or cfg.activation == "custom" then
     return "use one buff or debuff, with a comma between the names, and let it show when all of them are true."
   end
-  if A.Instance.InfoIndex(cfg) ~= i then return "let \"Take name and time from\" point at this buff or debuff." end
+  if A.Instance.InfoIndex(cfg) ~= i then return "let \"Take icon, name and time from\" point at this buff or debuff." end
   if not Texts(cfg, i, T.List(t.names)) then return "put the time, the stacks and the name each in a text of its own, and use them in one text only." end
   if Grouped(snippet) then return "take it out of the group, or turn off the limit and the sorting of the group." end
 end

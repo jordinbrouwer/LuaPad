@@ -30,15 +30,15 @@ function Parts.ActionLine(a, phase, bare)
   local t = a.text and a.text ~= "" and ("\226\128\156" .. a.text .. "\226\128\157") or nil
   local kind = a.type
   local what
-  if kind == "speak" then what = t and ("Say " .. t) or "Say something"
-  elseif kind == "chat" then what = t and ("Write " .. t .. " in chat") or "Write in chat"
+  if kind == "speak" then what = t and ("Read " .. t .. " out loud") or "Read text out loud"
+  elseif kind == "chat" then what = t and ("Show " .. t .. " only to me in chat") or "Show a message only to me"
   elseif kind == "say" and a.channel == "HIDDEN" then what = t and ("Send " .. t .. " as a hidden message") or "Send a hidden message"
-  elseif kind == "say" then what = t and ("Type " .. t .. " in chat") or "Type in chat"
+  elseif kind == "say" then what = t and ("Send " .. t .. " in chat") or "Send a chat message"
   elseif kind == "text" then what = t and ("Show " .. t) or "Show text"
   elseif kind == "sound" then
     local s = Find(type(B.SOUNDS) == "function" and B.SOUNDS() or B.SOUNDS, a.sound)
     what = "Play " .. (s and s.label or "a sound")
-  elseif kind == "glow" then what = "Make a button glow"
+  elseif kind == "glow" then what = "Make a spell button glow"
   elseif kind == "code" then what = "Run my own code"
   else
     local def = Find(B.ALL_ACTIONS, kind)

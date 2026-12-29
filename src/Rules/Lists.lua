@@ -113,13 +113,13 @@ B.TRIGGERS = {
 B.ALL_ACTIONS = {
   { value = "sound", label = "Play a sound" },
   { value = "text", label = "Show text on screen" },
-  { value = "timer", label = "Show an icon with a timer" },
+  { value = "timer", label = "Show a countdown" },
   { value = "flash", label = "Flash the screen" },
-  { value = "chat", label = "Write in my own chat" },
-  { value = "say", label = "Say it in chat" },
-  { value = "speak", label = "Say it out loud" },
+  { value = "chat", label = "Show a message only to me" },
+  { value = "say", label = "Send a chat message" },
+  { value = "speak", label = "Read text out loud" },
   { value = "emote", label = "Do an emote" },
-  { value = "glow", label = "Make a button glow" },
+  { value = "glow", label = "Make a spell button glow" },
   { value = "code", label = "Run my own code" },
 }
 B.ACTION_EXT = { sound = "Screen effects", text = "Screen effects", flash = "Screen effects",

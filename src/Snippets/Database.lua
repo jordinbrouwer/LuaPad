@@ -26,7 +26,7 @@ LP.TEMPLATE = [==[
 -- After(sec, fn)                         does it once, a bit later
 -- Print(...)                             shows text in your chat, only you see it
 -- Chat("Pull in 5", "PARTY")             says it in a chat channel
--- Speak("Pull in 5")                     says it out loud
+-- Speak("Pull in 5")                     reads the text out loud
 -- Store.key = value                      is kept, also after /reload
 -- Option("Size", 36, 10, 100)            a number you can change in Settings
 -- Option("Spot", "a", { "a", "b" })      a list to pick from

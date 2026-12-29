@@ -157,7 +157,7 @@ local KINDS = {
   { text = "Glow", icon = "sun", "glow", "glowext", "unglow" },
   { text = "Chat", icon = "chat", "chat", "say", "emote" },
 }
-local SHORT = { text = "Show text", chat = "Write in my own chat", say = "Say it in chat" }
+local SHORT = { text = "Show text" }
 
 function R.ActionItems()
   local items, left = {}, {}

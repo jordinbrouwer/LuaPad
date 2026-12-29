@@ -254,7 +254,7 @@ function Parts.WhenParts()
   end
   out[#out + 1] = { name = "More", key = "when:advanced", specs = {
     P(Parts.Cfg, "Show this when", "activation", "choice", { items = Items({ { "all", "All of these" }, { "any", "Any of these" }, { "custom", "My own code" } }), seg = true }),
-    P(Parts.Cfg, "Take name and time from", "infoFrom", "choice", { items = items, default = 1, select = true }),
+    P(Parts.Cfg, "Take icon, name and time from", "infoFrom", "choice", { items = items, default = 1, select = true }),
     P(Parts.Cfg, "My own code", "activationCode", "code", { show = function() return R.cfg.activation == "custom" end }),
   } }
   return out

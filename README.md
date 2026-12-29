@@ -107,7 +107,7 @@ These helpers work in every snippet:
 | `Sound(soundKitID)` | Plays a sound of the game |
 | `Flash(color, seconds)` | Flashes the edges of your screen |
 | `Glow(spellID, seconds)` | Makes the action buttons with this spell glow |
-| `Speak(text)` | Says it out loud |
+| `Speak(text)` | Reads the text out loud |
 | `Chat(text, channel)` | Says it in a chat channel |
 | `Option(name, default, min, max)` | A value you can change without touching the code |
 | `Watch(label, value)` | Shows a value that changes while the code runs |

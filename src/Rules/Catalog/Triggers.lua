@@ -133,7 +133,7 @@ B.TRIGGER_TYPES = {
       F("spell", "Talent name", "spell"), F("when", "Show when it is", "choice", B.KNOWN),
     }, defaults = { type = "talent", spell = "", when = "known" }, props = Props("name stacks"), validate = NeedSpell },
 
-  { value = "cdm", label = "Something in the Cooldown Manager", group = "Cooldown Manager (works in combat)",
+  { value = "cdm", label = "Cooldown Manager spell or buff", group = "Cooldown Manager (works in combat)",
     aliases = "cdm cooldown manager combat secret", fields = {
       F("spell", "Spell", "choice", function() return LP.Aura.CDM and LP.Aura.CDM.Entries() or {} end),
       F("when", "Show when it", "choice", B.CDM_WHEN),
@@ -289,7 +289,7 @@ B.TRIGGER_TYPES = {
     end },
   { value = "readycheck", label = "Ready check", group = "World and group", fields = {},
     note = "Shows as long as the ready check is open.", defaults = { type = "readycheck" }, props = Props("remaining name") },
-  { value = "event", label = "Something happens", group = "World and group", fields = {
+  { value = "event", label = "A game event happens", group = "World and group", fields = {
       F("event", "What", "choice", B.EVENT_KEYS),
       F("spell", "Spell ID", "spell", nil, { showIf = { event = "cast" } }),
       F("resource", "Resource", "choice", B.RESOURCES, { showIf = { event = "resource_gain" } }),

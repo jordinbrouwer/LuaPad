@@ -269,7 +269,7 @@ end
 B.ACTION_PHASES = { "init", "show", "hide", "load", "unload" }
 
 for _, item in ipairs({
-  { value = "glowext", label = "Make something else glow" },
+  { value = "glowext", label = "Make a frame glow" },
   { value = "unglow", label = "Stop the glow of this snippet" },
   { value = "anim", label = "Play an animation" },
 }) do
