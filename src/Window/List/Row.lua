@@ -7,20 +7,37 @@ local List = LP.List
 
 local iconCache = {}
 
-local function SnippetIcon(s)
-  if s.icon then return s.icon end
-  local t = s.mode == "simple" and s.cfg and s.cfg.triggers and s.cfg.triggers[1]
-  local name = t and (t.names or t.spell or t.spells)
-  name = name and strtrim((tostring(name)):match("^[^,]*") or "")
-  if not name or name == "" then return nil end
+local function WatchedIcon(name)
   if iconCache[name] == nil then
-    local T = LP.Aura and LP.Aura.Triggers
-    local ok, _, icon = false, nil, nil
-    if T and T.SpellInfo then ok, _, icon = pcall(T.SpellInfo, tonumber(name) or name) end
+    local T = LP.Aura.Triggers
+    local ok, _, icon = pcall(T.SpellInfo, tonumber(name) or name)
+    if not (ok and icon) then
+      -- the game only knows the names of your own spells, but every spell by its number
+      local found, ids = pcall(LP.Aura.Container.Ids, { names = name })
+      ok, _, icon = pcall(T.SpellInfo, found and next(ids) or nil)
+    end
     iconCache[name] = ok and icon ~= List.NO_ICON and icon or false
   end
   return iconCache[name] or nil
 end
+
+function List.OwnIcon(s)
+  if s.mode ~= "simple" then return LP.IconPath(s.icon) end
+  local icon = s.cfg and s.cfg.display and s.cfg.display.icon
+  return icon and icon.source == "fixed" and LP.IconPath(icon.texture) or nil
+end
+
+function List.AutoIcon(s)
+  if s.mode ~= "simple" then return nil end
+  local t = s.cfg and s.cfg.triggers and s.cfg.triggers[1]
+  local name = t and (t.names or t.spell or t.spells)
+  name = name and strtrim((tostring(name)):match("^[^,]*") or "") or ""
+  local icon = name ~= "" and WatchedIcon(name)
+  if icon then return icon, name end
+  return s.icon
+end
+
+function List.Icon(s) return List.OwnIcon(s) or (List.AutoIcon(s)) end
 
 local WORDS = { sound = "Sound", speak = "Sound", chat = "Chat", say = "Chat", emote = "Chat" }
 
@@ -46,7 +63,8 @@ end
 
 function List.DrawThumb(r, s)
   local sees, text = LP.Canvas.Sees(s)
-  local icon = (sees and not text or not sees and s.mode ~= "simple") and SnippetIcon(s)
+  local icon = List.OwnIcon(s) or sees and not text and List.AutoIcon(s)
+  if icon then text = nil end
   r.icon:SetShown(icon and true or false)
   r.aa:SetShown(text ~= nil)
   local word = not icon and not text and DoesWord(s)

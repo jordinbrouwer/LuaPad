@@ -459,6 +459,8 @@ local function PutBack(s, cfg)
   if not (s.enabled and LP.Incomplete(s)) then LP.App.Save(s, nil, true) end
 end
 
+V.PutBack = PutBack
+
 local function Delete(list, name)
   local whole, trash, parts, changed = {}, {}, {}, {}
   for _, it in ipairs(list) do

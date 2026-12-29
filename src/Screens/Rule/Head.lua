@@ -15,7 +15,9 @@ function R.BuildHead(parent)
   ui.head:SetPoint("TOPLEFT") ui.head:SetPoint("TOPRIGHT")
   ui.head:SetScript("OnSizeChanged", function() if R.s and ui.head.done then R.RefreshHead() end end)
   ui.head.name = K.Text(ui.head, "", "h")
-  ui.head.name:SetPoint("LEFT")
+  ui.head.icon = LP.IconPicker.Button(ui.head, function() return R.s end)
+  ui.head.icon:SetPoint("LEFT")
+  ui.head.name:SetPoint("LEFT", ui.head.icon, "RIGHT", 8, 0)
   ui.head.nameBtn = CreateFrame("Button", nil, ui.head)
   ui.head.nameBtn:SetAllPoints(ui.head.name)
   ui.head.nameBtn:SetScript("OnDoubleClick", function() R.Rename() end)
@@ -48,6 +50,7 @@ function R.Rename() ui.head.rename:Open() end
 
 function R.RefreshHead()
   local s = R.s
+  ui.head.icon:Refresh()
   ui.head.name:SetText(s.name or "")
   ui.head.switch:Refresh()
   local word = LP.Canvas.Playing() and "Stop" or LP.Canvas.PlayWord(s)
@@ -56,7 +59,7 @@ function R.RefreshHead()
   ui.head.undo:Show()
   ui.head.undo:SetUsable(R.UndoWords() ~= nil)
   local first = word and ui.head.play or ui.head.undo
-  local room = math.max(40, (first:GetLeft() or 0) - (ui.head:GetLeft() or 0) - 12)
+  local room = math.max(40, (first:GetLeft() or 0) - (ui.head:GetLeft() or 0) - 32 - 12)
   ui.head.name:SetWidth(0)
   local full = math.ceil(ui.head.name:GetStringWidth() or 0) + 1
   ui.head.cut = room < full

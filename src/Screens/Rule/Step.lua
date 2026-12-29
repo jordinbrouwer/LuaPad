@@ -35,9 +35,11 @@ function R.OpenBox(key)
     local specs, fkey = Parts[key == "when" and "WhenCore" or key == "show" and "ShowCore" or "OnlyCore"]()
     form_(specs, fkey, key == "show" and 5 or nil)
     if key == "when" then
+      local any = R.cfg.activation == "any"
+      local swap = R.cfg.activation ~= "custom" and function() R.cfg.activation = any and "all" or "any" F.changed() end or nil
       for i = 2, #(R.cfg.triggers or {}) do
-        R.AddLine(R.cfg.activation == "any" and "or" or "and", Parts.TriggerName(i), function() R.Options("when", "when:" .. i) end,
-          { tight = true, inside = true, color = Parts.TriggerProblem(i) and C.amber or nil })
+        R.AddLine(any and "or" or "and", Parts.TriggerName(i), function() R.Options("when", "when:" .. i) end,
+          { tight = true, inside = true, swap = swap, swapTip = any and "Click for \"and\": all of these must be true" or "Click for \"or\": one of these is enough", color = Parts.TriggerProblem(i) and C.amber or nil })
       end
     end
     if not (key == "show" and R.cfg.kind == "none") then

@@ -28,7 +28,7 @@ read_globals = {
   "GetCursorPosition", "GetDifficultyInfo", "GetDodgeChance", "GetFactionInfoByID", "GetGuildInfo", "GetHaste",
   "GetInstanceInfo", "GetInventoryItemCooldown", "GetInventoryItemDurability", "GetInventoryItemID",
   "GetInventoryItemTexture", "GetItemCooldown", "GetItemCount", "GetItemIcon", "GetItemInfo", "GetItemSetInfo",
-  "GetLifesteal", "GetMasteryEffect", "GetMinimapShape", "GetMinimapZoneText", "GetMoney", "GetMouseFoci",
+  "GetLifesteal", "GetMacroIcons", "GetMacroItemIcons", "GetMasteryEffect", "GetMinimapShape", "GetMinimapZoneText", "GetMoney", "GetMouseFoci",
   "GetMouseFocus", "GetNormalizedRealmName", "GetNumGroupMembers", "GetNumSpecializations",
   "GetNumSpecializationsForClassID", "GetNumTalentTabs", "GetNumTalents", "GetParryChance", "GetPartyAssignment",
   "GetPetActionInfo", "GetRaidTargetIndex", "GetRealZoneText", "GetRealmName", "GetShapeshiftForm",

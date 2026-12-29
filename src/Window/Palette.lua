@@ -31,7 +31,7 @@ function W.PaletteFind(q)
   if q == "" then
     for _, id in ipairs(LuaPadDB.recent2 or {}) do
       local s = #out < 4 and LP.Get(id)
-      if s then out[#out + 1] = { label = s.name, icon = s.icon, tag = "Recent", run = function() LP.SelectSnippet(id) end } end
+      if s then out[#out + 1] = { label = s.name, icon = LP.List.Icon(s), tag = "Recent", run = function() LP.SelectSnippet(id) end } end
     end
     for _, a in ipairs({ ACTIONS[1], ACTIONS[2], ACTIONS[7] }) do out[#out + 1] = { label = a[1], tag = "Action", run = a[2] } end
     found = out
@@ -39,7 +39,7 @@ function W.PaletteFind(q)
   end
   local function add(score, it) if score then it.score, it.n = score, #out out[#out + 1] = it end end
   for _, s in ipairs(LuaPadDB.snippets) do
-    add(Score(s.name, q), { label = s.name, icon = s.icon, tag = s.mode == "simple" and "Snippet" or "Own code",
+    add(Score(s.name, q), { label = s.name, icon = LP.List.Icon(s), tag = s.mode == "simple" and "Snippet" or "Own code",
       run = function() LP.SelectSnippet(s.id) end })
   end
   for _, a in ipairs(ACTIONS) do

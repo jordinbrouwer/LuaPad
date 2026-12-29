@@ -48,7 +48,8 @@ function L.BuildHead()
   L.head:SetHeight(26)
   L.head:SetPoint("TOPLEFT") L.head:SetPoint("TOPRIGHT")
   L.head.name = K.Text(L.head, "", "h")
-  L.head.name:SetPoint("LEFT")
+  L.head.icon = LP.IconPicker.Button(L.head, function() return L.snippet end)
+  L.head.icon:SetPoint("LEFT")
   local nameBtn = CreateFrame("Button", nil, L.head)
   nameBtn:SetAllPoints(L.head.name)
   L.head.rename = W.RenameBar(L.head, function() return L.snippet and L.snippet.name end, function(v) if L.snippet then App.Rename(L.snippet, v) end end)
@@ -92,12 +93,15 @@ function L.RefreshHead()
   L.head.switch:Refresh()
   local rule = L.IsRule()
   L.head.steps:Put(rule)
+  L.head.icon:SetShown(not rule)
+  L.head.icon:Refresh()
+  if not rule then L.head.name:SetPoint("LEFT", L.head, "TOPLEFT", 32, -13) end
   local dirty = not rule and L.snippet.draft ~= nil
   L.head.save:SetShown(dirty)
   L.head.run:SetText(L.head.Running() and "Stop" or "Run once")
   L.head.run:SetStyle(dirty and "btn" or "on")
   L.head.name:SetWidth(0)
-  local room = (L.head:GetWidth() or 400) - K.HEAD_R - L.head.done:GetWidth() - 24 - 42 - 34 - L.head.run:GetWidth() - (dirty and L.head.save:GetWidth() + 8 or 0) - (rule and 16 or 0) - 14
+  local room = (L.head:GetWidth() or 400) - K.HEAD_R - L.head.done:GetWidth() - 24 - 42 - 34 - L.head.run:GetWidth() - (dirty and L.head.save:GetWidth() + 8 or 0) - (rule and 16 or 32) - 14
   L.head.name:SetWidth(math.min(math.ceil(L.head.name:GetStringWidth()) + 1, math.max(60, room)))
   L.RefreshCPU()
 end

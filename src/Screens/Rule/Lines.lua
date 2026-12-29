@@ -24,12 +24,15 @@ local function Line(i)
   l.dots:SetPoint("RIGHT", -2, 0)
   l.test = K.TestButton(l, function() if l.testFn then l.testFn() end end)
   l.test:SetPoint("RIGHT", l.dots, "LEFT", -8, 0)
+  l.swap = K.Button(l, "", function() l.swapFn() end, "lime")
+  l.swap:SetPoint("LEFT", R.PAD - 2, 0)
+  K.Tip(l.swap, function() return l.swapTip end)
   local function Extras(on)
     l.dots:SetShown(on and l.hasDots) l.test:SetShown(on and l.testFn ~= nil)
   end
   K.RowFill(l, true)
   local function Left() if not l:IsMouseOver() then Extras(false) l:Hot(false) end end
-  l.dots:HookScript("OnLeave", Left) l.test:HookScript("OnLeave", Left)
+  l.dots:HookScript("OnLeave", Left) l.test:HookScript("OnLeave", Left) l.swap:HookScript("OnLeave", Left)
   l:SetScript("OnEnter", function(self)
     Extras(true)
     if self.text.IsTruncated and self.text:IsTruncated() then LP.Tooltip.Show(self.text, "TOP", nil, self.text:GetText()) end
@@ -54,7 +57,11 @@ function R.AddLine(key, text, onClick, opts)
   l:SetPoint("TOPLEFT", ui.content, "TOPLEFT", x, ui.y)
   local h = opts.tight and K.LINE_H - 4 or K.LINE_H + 1
   l:SetSize(ui.width - 2 * x, h)
-  l.key:SetText(key or "")
+  l.key:SetText(not opts.swap and key or "")
+  l.swapFn, l.swapTip = opts.swap, opts.swapTip
+  l.swap:SetText(opts.swap and key or "")
+  l.swap:SetHeight(h)
+  l.swap:SetShown(opts.swap ~= nil)
   local kc = opts.lime and C.lime or C.dim
   l.key:SetTextColor(kc[1], kc[2], kc[3])
   l.text:ClearAllPoints()
