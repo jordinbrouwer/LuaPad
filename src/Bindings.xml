@@ -1,0 +1,5 @@
+<Bindings>
+  <Binding name="LUAPAD_TOGGLE" header="LUAPAD" category="ADDONS">
+    if LuaPad and LuaPad.ToggleEditor then LuaPad.ToggleEditor() end
+  </Binding>
+</Bindings>
