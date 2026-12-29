@@ -7,7 +7,9 @@ local List = LP.List
 
 local Picker = {}
 LP.IconPicker = Picker
-local COLS, CELL, MAX = 8, 36, 80
+local Plain = LP.Util.Plain
+local COLS, CELL, MAX = 8, 36, 400
+local LAST_SPELL, PER_FRAME, GEAR = 1500000, 2000, 136243 -- the gear is on spells without a picture of their own
 local f, all, shown, now
 
 local function Set(s, icon)
@@ -34,6 +36,24 @@ local function All()
   return all
 end
 
+-- The game can't search spells by a part of the name, so go past all of them once, a few every frame while this is open.
+local names, icons, last, at = {}, {}, {}, 0
+
+local function Scan()
+  for id = at + 1, at + PER_FRAME do
+    if C_Spell.DoesSpellExist(id) then
+      local name, icon = Plain(C_Spell.GetSpellName(id)), Plain((C_Spell.GetSpellTexture(id)))
+      if name and name ~= "" and icon and icon ~= GEAR and last[icon] ~= name then
+        last[icon] = name
+        names[#names + 1], icons[#icons + 1] = name, icon
+      end
+    end
+  end
+  at = at + PER_FRAME
+end
+
+local function Scanning() return at < LAST_SPELL and C_Spell ~= nil and C_Spell.DoesSpellExist ~= nil end
+
 local function Search(text)
   local out, seen = {}, {}
   local function Add(icon, name)
@@ -54,6 +74,12 @@ local function Search(text)
       end
     end
   end
+  local inside = {}
+  for i, name in ipairs(names) do
+    local from = name:lower():find(low, 1, true)
+    if from == 1 then Add(icons[i], name) elseif from then inside[#inside + 1] = i end
+  end
+  for _, i in ipairs(inside) do Add(icons[i], names[i]) end
   return out
 end
 
@@ -61,7 +87,7 @@ function Picker.Fill(text)
   text = strtrim(text or "")
   shown = (#text > 1 or tonumber(text)) and Search(text) or All()
   f.none:SetShown(#shown == 0)
-  f.none:SetText(shown == all and "Type the name of a spell to find its icon." or "Nothing found. Try the whole name of the spell.")
+  f.none:SetText(shown == all and "Type the name of a spell to find its icon." or Scanning() and "Searching all spells..." or "Nothing found. Try another word.")
   f.grid:SetCount(math.ceil(#shown / COLS), text)
 end
 
@@ -127,6 +153,15 @@ local function Build()
   f.grid:SetPoint("TOPLEFT", 12, -94) f.grid:SetPoint("BOTTOMRIGHT", -12 - K.BAR, 10)
   f.none = K.Text(f, "", "body", C.dim)
   f.none:SetPoint("TOPLEFT", 14, -100)
+  local wait = 0
+  f:SetScript("OnUpdate", function(self, elapsed)
+    if not Scanning() then return self:SetScript("OnUpdate", nil) end
+    Scan()
+    wait = wait + elapsed
+    if wait < 0.5 and Scanning() then return end
+    wait = 0
+    if shown ~= all and #shown < MAX then Picker.Fill(self.search.edit:GetText()) end
+  end)
 end
 
 function Picker.Open(anchor, s)
