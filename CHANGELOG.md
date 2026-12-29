@@ -1,7 +1,13 @@
 # Changelog
 Written by the release pipeline from the commits; see `CONTRIBUTING.md`.
 
-## [Unreleased](https://github.com/jordinbrouwer/LuaPad/compare/2.1.2...main)
+## [Unreleased](https://github.com/jordinbrouwer/LuaPad/compare/2.1.3...main)
+
+## [2.1.3 (2026-12-29)](https://github.com/jordinbrouwer/LuaPad/releases/tag/2.1.3)
+
+### Fixed
+- Keep the menu on the left in a small window. ([e30b447](https://github.com/jordinbrouwer/LuaPad/commit/e30b447277a710e97032f6fb7c5e4182ac0e5e4d))
+- Call the grey options of an icon "Desaturate". ([cf3a6d3](https://github.com/jordinbrouwer/LuaPad/commit/cf3a6d3b0ddf150302801b0172d8ab269dc86e7a))
 
 ## [2.1.2 (2026-12-29)](https://github.com/jordinbrouwer/LuaPad/releases/tag/2.1.2)
 
