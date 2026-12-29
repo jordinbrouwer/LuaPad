@@ -2,6 +2,7 @@ local LP = LuaPad
 local B = LP.Builder
 local A = LP.Aura
 local Num = LP.Util.Num
+local Secret = LP.Util.Secret
 local Pool = LP.Aura.Pool
 
 local Triggers = LP.Aura.Triggers
@@ -202,6 +203,18 @@ function Aura:Active()
   return all
 end
 
+-- With "any", the chosen trigger can be off while another one shows it: then that one gives the name, icon and time.
+function Aura:InfoFrom()
+  local n = Aura.InfoIndex(self.cfg)
+  local st = self.states[n]
+  if self.cfg.activation ~= "any" or st and st.active then return n end
+  for i in ipairs(self.cfg.triggers or {}) do
+    local x = self.states[i]
+    if x and x.active and not x.gated and (x.icon or x.secret and Secret(x.secret.icon)) then return i end
+  end
+  return n
+end
+
 function Aura:Info()
-  return self.states[Aura.InfoIndex(self.cfg)] or {}
+  return self.states[self:InfoFrom()] or {}
 end

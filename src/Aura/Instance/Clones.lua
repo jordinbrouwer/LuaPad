@@ -31,7 +31,7 @@ local function SameState(a, b)
 end
 
 function Aura:SyncClones()
-  local n = Aura.InfoIndex(self.cfg)
+  local n = self:InfoFrom()
   local main = self.states[n] or {}
   local want = self.shown and type(main.clones) == "table" and main.clones or {}
   local changed = false
