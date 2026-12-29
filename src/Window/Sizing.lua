@@ -4,7 +4,7 @@ local C = LP.Look.C
 local W = LP.Screen
 
 local WIDTH = { low = 456, wide = 590, tall = 556 }
-local LEAST = { low = 410, wide = 410, tall = 450 }
+local LEAST = { low = 410, wide = 520, tall = 450 } -- wide: room for the menu on the left and the options next to it
 local MOST = { low = 720, wide = 720, tall = 960 }
 local HEIGHT, LEAST_H = 420, 340
 

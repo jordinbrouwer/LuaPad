@@ -231,14 +231,11 @@ W.Register("rule", {
     local go = {
       function() R.opt, R.open, R.openItem = nil, nil, nil W.current.Layout() end,
       function() R.opt = nil W.current.Layout() end,
-      function(self) if self.down:IsShown() then R.PartMenu(self) end end,
     }
     for i = 1, 3 do
       ui.crumbs[i] = K.Button(frame, "", go[i], "quiet")
       ui.crumbs[i].sep = K.Text(frame, "\226\128\186", "body", C.dim)
     end
-    ui.crumbs[3].down = K.Glyph(ui.crumbs[3], "down", C.lime)
-    ui.crumbs[3].down:SetPoint("LEFT", ui.crumbs[3], "RIGHT", 4, 0)
     local keys = CreateFrame("Frame", nil, frame)
     keys:SetAllPoints()
     keys:EnableKeyboard(true)

@@ -119,23 +119,21 @@ local function Go(page)
   search.edit:SetText("")
 end
 
-local function Pages(nav)
+local function Pages()
   local out = {}
   for _, name in ipairs(LP.Prefs.CATEGORIES) do out[#out + 1] = { value = name, label = name } end
   local n, color = W.ProblemCount()
-  if nav then out[#out + 1] = { line = true } end
+  out[#out + 1] = { line = true }
   out[#out + 1] = { value = "Problems", label = "Problems", count = n > 0 and n or nil, color = color }
   out[#out + 1] = { value = "Tools", label = "Tools" }
   if not K.Simple() then
-    if nav then out[#out + 1] = { line = true } end
+    out[#out + 1] = { line = true }
     out[#out + 1] = { value = "export", label = "Export settings", dim = true, tip = "Copy your settings, to use them somewhere else" }
     out[#out + 1] = { value = "import", label = "Import settings", dim = true, tip = "Use the settings of another account" }
   end
   return out
 end
 
-local function Narrow() return root:GetWidth() < 480 end
-local function Wide() return not Narrow() end
 local function Troubles() return cat == "Problems" and Query() == "" end
 local function Chosen(page) return page.value == cat and Query() == "" end
 
@@ -193,7 +191,7 @@ local function IsLine(page) return page.line end
 local function IsPage(page) return not page.line end
 local LINE_H, navH = 13, K.ITEM_H
 local function Nav()
-  local list, n, lines = Pages(true), 0, 0
+  local list, n, lines = Pages(), 0, 0
   for _, page in ipairs(list) do if page.line then lines = lines + 1 else n = n + 1 end end
   navH = math.min(K.ITEM_H, math.max(19, (root:GetHeight() - lines * LINE_H) / n))
   return list
@@ -208,9 +206,8 @@ UI.Page("settings", { title = "Settings", alone = true, ref = function(f) root =
     UI.Icon { "reset", word = "Reset this page", auto = true, tip = "Put this page back to how it was", show = Changed, onClick = ResetPage },
     UI.Input { w = 150, hint = "Search", ref = function(f) search = f end },
   },
-  UI.Select { items = Pages, get = function() return cat end, set = Go, w = 152, show = Narrow },
   UI.Row { grow = true, tall = true, gap = 8,
-    UI.Each { w = 144, show = Wide, items = Nav, row = UI.Row { h = function(page) return page.line and LINE_H or navH end, pad = 8, tip = function(page) return page.tip end,
+    UI.Each { w = 144, items = Nav, row = UI.Row { h = function(page) return page.line and LINE_H or navH end, pad = 8, tip = function(page) return page.tip end,
       chosen = Chosen, off = IsLine, onClick = function(page) Go(page.value) end,
       UI.Line { grow = true, x = -8, show = IsLine },
       UI.Text { function(page) return page.label end, show = IsPage,
@@ -219,7 +216,7 @@ UI.Page("settings", { title = "Settings", alone = true, ref = function(f) root =
       UI.Text { function(page) return page.count end, color = function(page) return page.color or C.red end },
       UI.Space { w = 8, show = IsPage },
     } },
-    UI.Line { gap = 8, show = Wide },
+    UI.Line { gap = 8 },
     UI.Scroll { grow = true, gap = 15, key = function() return cat end,
       W.ProblemsPage(Troubles),
       UI.Form { form = Form, dress = Dress, show = function() return not Troubles() end },

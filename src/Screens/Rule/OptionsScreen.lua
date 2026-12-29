@@ -85,20 +85,6 @@ local function LayoutCrumbs(key, part)
   end
 end
 
-function R.PartMenu(anchor)
-  local items = {}
-  for _, p in ipairs(Parts.For(R.opt)) do
-    if p.sep then items[#items + 1] = { separator = true }
-    else
-      local n = p.specs and Changes(p) or 0
-      items[#items + 1] = { text = p.name, dim = p.dim,
-        on = p.specs and PartId(p) == R.optPart or nil, tag = n > 0 and tostring(n) or nil,
-        onClick = function() if p.onClick then p.onClick(anchor) else R.PickPart(p) end end }
-    end
-  end
-  K.Menu(anchor, items, 180)
-end
-
 local function NavMore()
   local at, view, n = ui.nav:GetVerticalScroll() or 0, ui.nav:GetHeight() or 0, 0
   for _, r in ipairs(ui.nav.rows or {}) do if r[2] > at + view + 1 then n = n + 1 end end
@@ -134,10 +120,8 @@ function R.LayoutOptions(at)
   R.optPart = sel and PartId(sel)
   LayoutCrumbs(key, search == "" and sel and sel.name or nil)
   ui.y = ui.y - K.CTRL_H - 12
-  local narrow = ui.root:GetWidth() < 480
-  ui.crumbs[3].down:SetShown(narrow)
-  local subW = narrow and 0 or R.SUB_W
-  ui.nav:SetShown(not narrow) ui.optSep:SetShown(not narrow)
+  local subW = R.SUB_W
+  ui.nav:Show()
   local nRows, nSeps = 0, 0
   for _, p in ipairs(parts) do if p.sep then nSeps = nSeps + 1 else nRows = nRows + 1 end end
   local view = (ui.root:GetHeight() or 0) + ui.y - R.Bottom()
@@ -186,7 +170,7 @@ function R.LayoutOptions(at)
   ui.nav.sel = R.optPart
   R.NavTo(at)
   local x = 0
-  local left = narrow and 0 or subW + 16
+  local left = subW + 16
   local w = ui.root:GetWidth() - left
   ui.scroll:ClearAllPoints()
   ui.scroll:SetPoint("TOPLEFT", ui.root, "TOPLEFT", left, ui.y) ui.scroll:SetPoint("BOTTOMRIGHT", 0, R.Bottom())
