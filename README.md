@@ -3,6 +3,7 @@
 Build your own alerts, timers and bars by clicking them together, or write your own Lua in game.
 
 <!-- release:start -->
+[![CurseForge](https://img.shields.io/curseforge/v/1798448?label=CurseForge)](https://www.curseforge.com/wow/addons/lua-pad) [![Downloads](https://img.shields.io/curseforge/dt/1798448?label=downloads)](https://www.curseforge.com/wow/addons/lua-pad) [![GitHub release](https://img.shields.io/github/v/release/jordinbrouwer/LuaPad?label=GitHub)](https://github.com/jordinbrouwer/LuaPad/releases/latest)
 <!-- release:end -->
 
 <p><img src="docs/images/1-overview.png" alt="The LuaPad window with a snippet open next to the list, and the bar, icons and warning it makes on the screen above" width="640"></p>
