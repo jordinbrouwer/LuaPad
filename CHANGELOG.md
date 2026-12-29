@@ -1,7 +1,15 @@
 # Changelog
 Written by the release pipeline from the commits; see `CONTRIBUTING.md`.
 
-## [Unreleased](https://github.com/jordinbrouwer/LuaPad/compare/2.0.3...main)
+## [Unreleased](https://github.com/jordinbrouwer/LuaPad/compare/2.1.0...main)
+
+## [2.1.0 (2026-12-29)](https://github.com/jordinbrouwer/LuaPad/releases/tag/2.1.0)
+
+### Added
+- Choose the icon of a snippet, and click "and" between triggers to change it to "or". ([8ae90ed](https://github.com/jordinbrouwer/LuaPad/commit/8ae90ed2ca64d10a82628ffa5379e58cdbf9dce6))
+
+### Fixed
+- Show what every trigger follows instead of "buff or debuff", and say "duplicate" for making a copy. ([d0ab8a9](https://github.com/jordinbrouwer/LuaPad/commit/d0ab8a94b8f2a0a2ea3f10bd5346a978fd96acf6))
 
 ## [2.0.3 (2026-12-29)](https://github.com/jordinbrouwer/LuaPad/releases/tag/2.0.3)
 
