@@ -1,7 +1,16 @@
 # Changelog
 Written by the release pipeline from the commits; see `CONTRIBUTING.md`.
 
-## [Unreleased](https://github.com/jordinbrouwer/LuaPad/compare/2.1.1...main)
+## [Unreleased](https://github.com/jordinbrouwer/LuaPad/compare/2.1.2...main)
+
+## [2.1.2 (2026-12-29)](https://github.com/jordinbrouwer/LuaPad/releases/tag/2.1.2)
+
+### Fixed
+- Keep a snippet with several buffs and "or" on screen in combat. ([13ad797](https://github.com/jordinbrouwer/LuaPad/commit/13ad7978f6bc814c11995aba5fc9f284e1300f34))
+- Use clearer names for actions and triggers, such as "Read text out loud" instead of "Say it out loud". ([343752a](https://github.com/jordinbrouwer/LuaPad/commit/343752ad962c62ddf8440bb6f50bb2525a2161a0))
+- Show the icon of a missing buff in grey instead of a question mark. ([885eb86](https://github.com/jordinbrouwer/LuaPad/commit/885eb86a37698857ae9d0ea001adbf39c8032bb8))
+- Find icons by a part of the name of any spell in the game. ([a7f208f](https://github.com/jordinbrouwer/LuaPad/commit/a7f208f693908701d3f0daeefaa27c60e596c688))
+- Count a spell on cooldown as one you can not use. ([e3253c1](https://github.com/jordinbrouwer/LuaPad/commit/e3253c1049413b871328f0013b65b6f04aac744c))
 
 ## [2.1.1 (2026-12-29)](https://github.com/jordinbrouwer/LuaPad/releases/tag/2.1.1)
 
