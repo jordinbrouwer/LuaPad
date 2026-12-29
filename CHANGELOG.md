@@ -1,7 +1,15 @@
 # Changelog
 Written by the release pipeline from the commits; see `CONTRIBUTING.md`.
 
-## [Unreleased](https://github.com/jordinbrouwer/LuaPad/compare/2.1.3...main)
+## [Unreleased](https://github.com/jordinbrouwer/LuaPad/compare/2.2.0...main)
+
+## [2.2.0 (2026-12-29)](https://github.com/jordinbrouwer/LuaPad/releases/tag/2.2.0)
+
+### Added
+- Show which version you have at the bottom of the settings menu. ([4695414](https://github.com/jordinbrouwer/LuaPad/commit/46954146ba2c0cad01a865cdbb8aae1c80f9c41b))
+
+### Fixed
+- Always show the name of the icon under your mouse when you choose an icon. ([d0177c5](https://github.com/jordinbrouwer/LuaPad/commit/d0177c5e09a55e3386d409a7bab07be499523300))
 
 ## [2.1.3 (2026-12-29)](https://github.com/jordinbrouwer/LuaPad/releases/tag/2.1.3)
 
