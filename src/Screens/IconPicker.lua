@@ -102,8 +102,8 @@ local function Row(parent)
     b.icon = b:CreateTexture(nil, "ARTWORK")
     b.icon:SetPoint("TOPLEFT", 2, -2) b.icon:SetPoint("BOTTOMRIGHT", -2, 2)
     b.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
-    function b:Paint(hot) self.plate:SetColors(nil, (hot or self.on) and C.lime or C.line) end
-    K.Hover(b, function(self) self:Paint(true) end, function(self) self:Paint(false) end)
+    function b:Paint() self.plate:SetColors(nil, (self.over or self.on) and C.lime or C.line) end
+    K.Hover(b, function(self) self.over = true self:Paint() end, function(self) self.over = false self:Paint() end)
     K.Tip(b, function() return b.item and b.item.name end)
     b:SetScript("OnClick", function(self) f:Hide() Set(f.s, self.item.icon) end)
     row.cells[i] = b
@@ -120,8 +120,35 @@ local function FillRow(row, n)
       local icon = LP.IconPath(item.icon)
       b.icon:SetTexture(icon)
       b.on = now ~= nil and icon == now
-      b:Paint(b:IsMouseOver())
+      b:Paint()
     end
+  end
+end
+
+local function Under()
+  if not f.grid:IsMouseOver() then return end
+  for _, row in ipairs(f.grid.rows) do
+    if row:IsShown() and row:IsMouseOver() then
+      for _, b in ipairs(row.cells) do if b:IsShown() and b:IsMouseOver() then return b end end
+    end
+  end
+end
+
+-- Looks every frame: the game sends no OnEnter when a cell under the mouse gets another icon.
+local cell, item
+local function Follow()
+  local b = Under()
+  if b == cell and (b and b.item) == item then return end
+  if cell then
+    cell.over = false
+    cell:Paint()
+    LP.Tooltip.Hide(cell)
+  end
+  cell, item = b, b and b.item
+  if b then
+    b.over = true
+    b:Paint()
+    b:ShowTip()
   end
 end
 
@@ -151,16 +178,18 @@ local function Build()
   f.auto:SetScript("OnClick", function() f:Hide() Set(f.s, nil) end)
   f.grid = K.Rows(f, CELL, Row, FillRow)
   f.grid:SetPoint("TOPLEFT", 12, -94) f.grid:SetPoint("BOTTOMRIGHT", -12 - K.BAR, 10)
+  f.grid:SetScript("OnUpdate", Follow)
   f.none = K.Text(f, "", "body", C.dim)
   f.none:SetPoint("TOPLEFT", 14, -100)
   local wait = 0
   f:SetScript("OnUpdate", function(self, elapsed)
-    if not Scanning() then return self:SetScript("OnUpdate", nil) end
-    Scan()
+    if Scanning() then Scan() end
     wait = wait + elapsed
     if wait < 0.5 and Scanning() then return end
+    if #shown > 0 and self.grid:IsMouseOver() then return end -- or the icon you are about to click moves away
     wait = 0
     if shown ~= all and #shown < MAX then Picker.Fill(self.search.edit:GetText()) end
+    if not Scanning() then self:SetScript("OnUpdate", nil) end
   end)
 end
 
