@@ -1,7 +1,12 @@
 # Changelog
 Written by the release pipeline from the commits; see `CONTRIBUTING.md`.
 
-## [Unreleased](https://github.com/jordinbrouwer/LuaPad/compare/2.1.0...main)
+## [Unreleased](https://github.com/jordinbrouwer/LuaPad/compare/2.1.1...main)
+
+## [2.1.1 (2026-12-29)](https://github.com/jordinbrouwer/LuaPad/releases/tag/2.1.1)
+
+### Fixed
+- Show the icon, name and time of the buff you have when a snippet has several with "or". ([3248b2a](https://github.com/jordinbrouwer/LuaPad/commit/3248b2a1ee6459ac4205d1d174bdaf4f8e945276))
 
 ## [2.1.0 (2026-12-29)](https://github.com/jordinbrouwer/LuaPad/releases/tag/2.1.0)
 
