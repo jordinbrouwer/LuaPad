@@ -37,18 +37,27 @@ local function SwipeSpecs()
     P(r, "Game countdown numbers", "numbers", "bool") }
 end
 
+local function MovesIcon(spec)
+  local set = spec.set
+  spec.set = function(v)
+    Parts.KeepBeside(R.cfg, function() set(v) end)
+    F.changed()
+  end
+  return spec
+end
+
 local function BarSpecs()
   local r = Parts.Sub("bar")
   local grad = function() return Parts.D().bar.gradient end
   return {
     P(r, "Style", "texture", "choice", { items = Parts.L("BAR_TEXTURES") }),
-    P(r, "Orientation", "orientation", "choice", { items = Items({ { "HORIZONTAL", "Horizontal" }, { "VERTICAL", "Vertical" } }), select = true }),
+    MovesIcon(P(r, "Orientation", "orientation", "choice", { items = Items({ { "HORIZONTAL", "Horizontal" }, { "VERTICAL", "Vertical" } }), select = true })),
     P(r, "Colour", "color", "color"),
     P(r, "Background", "bg", "color"),
     P(r, "Reverse fill", "inverse", "bool"),
     P(r, "Spark", "spark", "bool"),
-    P(r, "Show icon", "icon", "bool"),
-    P(r, "Icon side", "iconSide", "choice", { items = Items({ { "LEFT", "Left" }, { "RIGHT", "Right" } }), select = true, show = function() return Parts.D().bar.icon end }),
+    MovesIcon(P(r, "Show icon", "icon", "bool")),
+    MovesIcon(P(r, "Icon side", "iconSide", "choice", { items = Items({ { "LEFT", "Left" }, { "RIGHT", "Right" } }), select = true, show = function() return Parts.D().bar.icon end })),
     P(r, "Gradient", "gradient", "bool"),
     P(r, "Second colour", "color2", "color", { default = { 1, 0.2, 0.2, 1 }, show = grad }),
     P(r, "Gradient direction", "gradientDir", "choice", { items = Parts.L("ORIENTATIONS"), default = "HORIZONTAL", show = grad }),

@@ -67,14 +67,20 @@ end
 
 function Parts.KeepBeside(cfg, change)
   local d = cfg.display
-  local text = cfg.kind == "bar" and d.texts and d.texts[1]
-  local function Room()
-    local on = d.bar and d.bar.icon ~= false and d.bar.iconSide ~= "RIGHT" and d.bar.orientation ~= "VERTICAL"
-    return on and math.min(d.width or 0, d.height or 0) + 4 or 4
+  local function IconAt(point)
+    local bar = cfg.kind == "bar" and d.bar
+    if not bar or bar.icon == false or bar.orientation == "VERTICAL" or (bar.iconSide == "RIGHT" and "RIGHT" or "LEFT") ~= point then return 0 end
+    return math.min(d.width or 0, d.height or 0)
   end
-  local beside = text and text.point == "LEFT" and text.x == Room()
+  local beside = {}
+  for _, t in ipairs(cfg.kind == "bar" and d.texts or {}) do
+    local way = t.point == "LEFT" and 1 or t.point == "RIGHT" and -1
+    if way and not t.loose and (t.relPoint or t.point) == t.point and (t.x or 0) * way >= IconAt(t.point) then
+      beside[t] = { way = way, room = IconAt(t.point) }
+    end
+  end
   change()
-  if beside then text.x = Room() end
+  for t, was in pairs(beside) do t.x = (t.x or 0) + was.way * (IconAt(t.point) - was.room) end
 end
 
 function Parts.ApplyLook(key)
