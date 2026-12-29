@@ -1,7 +1,12 @@
 # Changelog
 Written by the release pipeline from the commits; see `CONTRIBUTING.md`.
 
-## [Unreleased](https://github.com/jordinbrouwer/LuaPad/compare/2.0.1...main)
+## [Unreleased](https://github.com/jordinbrouwer/LuaPad/compare/2.0.2...main)
+
+## [2.0.2 (2026-12-29)](https://github.com/jordinbrouwer/LuaPad/releases/tag/2.0.2)
+
+### Fixed
+- Make the logo sharper in the addon list. ([4bef9fa](https://github.com/jordinbrouwer/LuaPad/commit/4bef9faddf6c78ad599e472d86a124822250fa66))
 
 ## [2.0.1 (2026-12-29)](https://github.com/jordinbrouwer/LuaPad/releases/tag/2.0.1)
 
