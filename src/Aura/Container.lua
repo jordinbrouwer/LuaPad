@@ -75,7 +75,33 @@ local function Grouped(snippet)
   return dyn and (Num(dyn.limit, 0) > 0 or (dyn.sort or "none") ~= "none") or false
 end
 
+local function Alike(a, b)
+  for k, v in pairs(a) do if k ~= "names" and B.Literal(v) ~= B.Literal(b[k]) then return false end end
+  for k in pairs(b) do if a[k] == nil then return false end end
+  return true
+end
+
+-- Any of several buffs that differ only in name is one buff with all those names, and that the game can draw.
+local function Join(cfg, i)
+  local first = cfg.triggers[1]
+  if cfg.activation ~= "any" or #cfg.triggers < 2 or #(cfg.conditions or {}) > 0 then return cfg, i end
+  if first.type ~= "aura" or first.when ~= "present" or first.invert then return cfg, i end
+  for _, el in ipairs((cfg.display or {}).texts or {}) do if tonumber(el.trigger) then return cfg, i end end
+  local names = {}
+  for n, t in ipairs(cfg.triggers) do
+    if type(t) ~= "table" or Blank(t.names) or not Alike(first, t) then return cfg, i end
+    names[n] = t.names
+  end
+  local one, out = {}, {}
+  for k, v in pairs(first) do one[k] = v end
+  for k, v in pairs(cfg) do out[k] = v end
+  one.names = table.concat(names, ", ")
+  out.triggers, out.activation, out.infoFrom = { one }, "all", 1
+  return out, 1
+end
+
 function Container.Why(cfg, i, snippet)
+  cfg, i = Join(cfg, i)
   local t = cfg.triggers[i]
   local auras = 0
   for _, x in ipairs(cfg.triggers) do if type(x) == "table" and x.type == "aura" then auras = auras + 1 end end
@@ -93,7 +119,7 @@ function Container.Why(cfg, i, snippet)
   if (t.stacksOp or ">=") ~= ">=" or Num(t.minStacks, 1) > 1 then return "set \"Stacks\" back to 1 or more." end
   if t.remOp and t.remOp ~= "any" then return "set \"Time left\" to Any." end
   if auras > 1 or #cfg.triggers > 1 and cfg.activation ~= "all" or cfg.activation == "custom" then
-    return "use one buff or debuff, and let it show when all of them are true."
+    return "use one buff or debuff, with a comma between the names, and let it show when all of them are true."
   end
   if A.Instance.InfoIndex(cfg) ~= i then return "let \"Take name and time from\" point at this buff or debuff." end
   if not Texts(cfg, i, T.List(t.names)) then return "put the time, the stacks and the name each in a text of its own, and use them in one text only." end
@@ -315,7 +341,7 @@ local function Take(a, i, mem, cfg, have)
 end
 
 function Container.State(a, i, mem)
-  if a.mode ~= "live" or a.cloning or not a.region then return nil end
+  if a.mode ~= "live" or a.cloning or not a.region or A.Instance.InfoIndex(a.cfg) ~= i then return nil end
   local t = a.cfg.triggers[i]
   local always = t.when == "always"
   if always and (A.CDM.Fallback(t) or not UnitExists(t.unit or "player")) then return nil end
@@ -325,7 +351,8 @@ function Container.State(a, i, mem)
   else
     local snippet = type(a.owner) == "number" and LP.Get and LP.Get(a.owner) or nil
     if Container.Why(a.cfg, i, snippet) or not Container.Has() then return nil end
-    a.pair = Take(a, i, mem, a.cfg)
+    local cfg, at = Join(a.cfg, i)
+    a.pair = Take(a, at, mem, cfg)
   end
   return a.pair and { active = true, blind = true, game = true, under = always, inactive = always, name = mem.name, icon = mem.icon } or nil
 end
@@ -364,7 +391,8 @@ end
 function Container.Fit(a)
   local old, i = a.pair, A.Instance.InfoIndex(a.cfg)
   if not old then return end
-  local new = Take(a, i, a.mems[i], a:Effective(), old)
+  local cfg, at = Join(a:Effective(), i)
+  local new = Take(a, at, a.mems[i], cfg, old)
   if new and new ~= old then
     Container.Show(a, false)
     a.pair = new
