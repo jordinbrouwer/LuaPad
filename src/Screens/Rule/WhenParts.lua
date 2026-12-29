@@ -207,7 +207,6 @@ local function TriggerName(i)
   local t = TriggerRoot(i)()
   local def = t and Find(B.TRIGGER_TYPES, t.type)
   local line = t and B.CardLine({ triggers = { t } }, nil, "when") or ""
-  if #line > 22 then line = def and def.label or line end
   return line ~= "" and line or (def and def.label) or ("Trigger " .. i)
 end
 

@@ -157,11 +157,11 @@ function R.Menu(anchor)
   local function add(t) items[#items + 1] = t end
   if App.IsDirty(s) then add({ text = WithKey("Save", "Ctrl S"), icon = "save", onClick = function() App.Save(s) end }) end
   add({ text = "Rename", icon = "text", onClick = function() R.Rename() end })
-  local copies = { { text = "Make a copy", onClick = R.Duplicate } }
+  local copies = { { text = "Duplicate", onClick = R.Duplicate } }
   if WatchesSpell(s.cfg) then copies[#copies + 1] = { text = "For another spell", onClick = function() R.CopyForSpell(anchor) end } end
   if shows then copies[#copies + 1] = { text = "Copy the look of\226\128\166", onClick = function() C_Timer.After(0, function() R.LookMenu(anchor) end) end } end
   if #copies > 1 then add({ text = "Copy", icon = "copy", sub = copies })
-  else add({ text = "Make a copy", icon = "copy", onClick = R.Duplicate }) end
+  else add({ text = "Duplicate", icon = "copy", onClick = R.Duplicate }) end
   for _, it in ipairs(W.ShareItems(s)) do add(it) end
   local groups = {}
   local function moveTo(name) s.folder = name LP.ReevaluateLoads() App.Refresh() end

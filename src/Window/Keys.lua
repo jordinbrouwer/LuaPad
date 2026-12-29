@@ -97,7 +97,7 @@ W.KEYS = {
   },
   {
     { head = "Snippet" },
-    { "Save", "Ctrl S" }, { "Make a copy", "Ctrl D" }, { "Export", "Ctrl E" }, { "Delete", "Del" },
+    { "Save", "Ctrl S" }, { "Duplicate", "Ctrl D" }, { "Export", "Ctrl E" }, { "Delete", "Del" },
     { "Close the options (mouse on them)", "Enter" }, { "Rename", "double click the name" }, { "Move it on your screen", ARROWS },
     { "Move it faster", "Shift " .. ARROWS }, { "Move more together", "Ctrl Alt or Shift click" }, { "Copy or delete something", "right click" },
     { head = "Own code" },

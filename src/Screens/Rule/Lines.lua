@@ -78,7 +78,7 @@ end
 function R.ItemMenu(anchor, list, i, test)
   local items = {}
   if test then items[#items + 1] = { text = "Test", onClick = test } end
-  items[#items + 1] = { text = "Make a copy", onClick = function() table.insert(list, i + 1, LP.DeepCopy(list[i])) F.changed() end }
+  items[#items + 1] = { text = "Duplicate", onClick = function() table.insert(list, i + 1, LP.DeepCopy(list[i])) F.changed() end }
   if i > 1 then items[#items + 1] = { text = "Move up", onClick = function() list[i - 1], list[i] = list[i], list[i - 1] F.changed() end } end
   if i < #list then items[#items + 1] = { text = "Move down", onClick = function() list[i + 1], list[i] = list[i], list[i + 1] F.changed() end } end
   items[#items + 1] = { separator = true }

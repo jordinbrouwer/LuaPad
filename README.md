@@ -45,7 +45,7 @@ Type `/lp` to open or close LuaPad, or set a key for it in the game's key bindin
 | `Ctrl + K` | Search your snippets, the settings and everything LuaPad can do |
 | `Ctrl + S` | Save |
 | `Ctrl + Z` / `Ctrl + Y` | Undo / redo |
-| `Ctrl + D` | Make a copy |
+| `Ctrl + D` | Duplicate |
 | `Ctrl + Tab` | Go to the previous snippet |
 | `Ctrl + F` / `Ctrl + Shift + F` | Find in your code / in all snippets |
 | `Esc` | Close a menu, go back a step, close LuaPad |

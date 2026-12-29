@@ -531,7 +531,7 @@ function V.Menu(anchor, s, v, own, picked)
     add("Let go of them", "close", function() Clear() V.Refresh() end)
   else
     add("Edit", "text", function() Clear() Pick(s, v, own) end)
-    add("Make a copy", "copy", function() Clear() Copy(s, v, own) end)
+    add("Duplicate", "copy", function() Clear() Copy(s, v, own) end)
   end
   if own and not list then
     local loose, thing = s.cfg.display.texts[own].loose, B.Thing(s.cfg)
