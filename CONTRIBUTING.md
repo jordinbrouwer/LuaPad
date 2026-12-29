@@ -16,6 +16,32 @@ Contributions are welcome.
 - Everything that ships with the addon lives in `src/`. Keep the `.toc` file list in load order.
 - To test in game, link `src/` into your AddOns folder as `LuaPad`.
 
+## Code layout
+
+Everything is in `src/`; the load order is in `src/LuaPad.toc`.
+
+| Folder | What is in it |
+|---|---|
+| `Core/` | Helpers, settings, errors, the console, extensions and slash commands |
+| `Look/` | The building blocks of the window: colours, buttons, menus, fields, tooltips |
+| `Editor/` | The code editor: colouring, typing, undo, finding, tidying |
+| `UI/` | Components: a page says what is on it, `Engine.lua` places it and draws it again after every click. New pages are made with `UI.Page`, see `Screens/Trash.lua` |
+| `Rules/` | What a rule is: defaults, checks, the Lua it becomes and reading that back. `Catalog/` lists every choice and its words |
+| `Aura/` | What runs a rule: `Triggers/` read the game, `Region/` draws, `Instance/` is one running rule |
+| `Snippets/` | Running, saving and sharing snippets, groups, versions and the trash |
+| `Window/` | The window itself and `List/`, the list on the right |
+| `Screens/` | One file per screen; the `Rule/` and `Lua/` screens have a folder |
+| `Media/` | Fonts and pictures |
+| `Extras/` | Parts that start later, some with a switch in Settings. Each file gives its code to `LP.Extensions.Add`, and it only runs when the part is on and needed |
+
+A module puts what others use on its own table (`LP.Look`, `LP.Aura`, `LP.List`, ...); the rest stays local to its file.
+
+Rules of thumb:
+
+- A setting is added to `Prefs.LIST` in `src/Core/Prefs.lua`, and to its section in `src/Screens/Settings.lua`.
+- Something new to watch needs an entry in `src/Rules/Catalog/Triggers.lua` and the code that reads the game in `src/Aura/Triggers/`.
+- Saved snippets of players must keep working: change their form only with a step in `src/Rules/Migrate.lua`.
+
 ## Checks
 
 The checks live in [wow-addon-ci](https://github.com/jordinbrouwer/wow-addon-ci). Clone it next to this repository; it needs Python 3 and `luacheck`. From this repository's root:
