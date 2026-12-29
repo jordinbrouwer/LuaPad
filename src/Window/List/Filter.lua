@@ -4,7 +4,7 @@ local C = LP.Look.C
 local W = LP.Screen
 local List = LP.List
 
-local CHIPS = { { "rules", "No code" }, { "lua", "Own code" }, { "off", "Off" }, { "errors", "Errors" } }
+local CHIPS = { { "rules", "No code" }, { "lua", "Own code" }, { "off", "Disabled" }, { "errors", "Errors" } }
 function List.Chosen() LuaPadDB.listFilter2 = LuaPadDB.listFilter2 or {} return LuaPadDB.listFilter2 end
 
 local function PassChips(s)

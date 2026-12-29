@@ -53,7 +53,7 @@ LuaPad.Extensions.Add("LuaPad_Minimap", function()
     LP.Extensions.SetEnabled(ADDON, false)
     LP.Window.ExtensionsChanged()
     if LP.Notice then
-      LP.Notice("Minimap button hidden", "Switch it on again under Settings > Interface.", "info", 6)
+      LP.Notice("Minimap button hidden", "Enable it again under Settings > Interface.", "info", 6)
     end
   end
 

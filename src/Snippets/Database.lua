@@ -13,7 +13,7 @@ local WELCOME = [==[
 --   After(seconds, function() end)          once, a bit later
 --   Print(...)                              shows text in your chat
 --
--- Ctrl+S saves it. The switch at the top right turns it on.
+-- Ctrl+S saves it. The switch at the top right enables it.
 
 On("PLAYER_ENTERING_WORLD", function()
   Print("Hello from LuaPad!")

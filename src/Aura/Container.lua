@@ -85,8 +85,8 @@ function Container.Why(cfg, i, snippet)
   if t.auraType == "HARMFUL" and t.unit == "pet" then return "pick Me, My target or My focus." end
   if t.when == "always" and (cfg.kind ~= "icon" or Num((cfg.display or {}).alpha, 1) < 1) then return "set \"Show when\" to It is there, or show it as an icon that you can not see through." end
   if not DRAWN[cfg.kind] then return "show it as an icon, bar, text, picture or progress." end
-  if t.clone then return "turn off \"Show one for each\"." end
-  if t.ifNoUnit then return "turn off \"Also show when there is nobody to check\"." end
+  if t.clone then return "disable \"Show one for each\"." end
+  if t.ifNoUnit then return "disable \"Also show when there is nobody to check\"." end
   if t.auraType == "HARMFUL" and type(t.debuffTypes) == "table" and next(t.debuffTypes) then return "take out the debuff type and type a name." end
   if not Blank(t.pattern) or Blank(t.names) then return "take out \"Or the name has this in it\" and type the whole name." end
   if t.source and t.source ~= "any" and t.source ~= "mine" then return "set \"Cast by\" to Anyone or Me." end

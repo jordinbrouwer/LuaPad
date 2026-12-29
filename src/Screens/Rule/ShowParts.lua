@@ -20,21 +20,21 @@ local SHOWN = function(part) return function() local t = Parts.D()[part] return 
 local function IconSpecs()
   local r = Parts.Sub("icon")
   return {
-    P(r, "Which icon", "source", "choice", { items = Items({ { "trigger", "The one it watches" }, { "fixed", "My own icon" } }), seg = true }),
-    P(r, "Icon number or file", "texture", "text", { width = 160, show = function() return Parts.D().icon.source == "fixed" end }),
+    P(r, "Icon source", "source", "choice", { items = Items({ { "trigger", "The one it watches" }, { "fixed", "My own icon" } }), seg = true }),
+    P(r, "Icon ID or file", "texture", "text", { width = 160, show = function() return Parts.D().icon.source == "fixed" end }),
     P(r, "Zoom", "zoom", "slider", { min = 0, max = 0.5, step = 0.05 }),
-    P(r, "Don't stretch it", "keepAspect", "bool"),
+    P(r, "Keep aspect ratio", "keepAspect", "bool"),
     P(r, "Always grey", "desaturate", "bool"),
-    P(r, "Grey when off", "desaturateInactive", "bool"),
-    P(r, "How grey", "desaturation", "slider", { min = 0, max = 1, default = 1, show = function() local i = Parts.D().icon return i.desaturate or i.desaturateInactive end }),
+    P(r, "Grey when inactive", "desaturateInactive", "bool"),
+    P(r, "Grey amount", "desaturation", "slider", { min = 0, max = 1, default = 1, show = function() local i = Parts.D().icon return i.desaturate or i.desaturateInactive end }),
     P(r, "Colour", "tint", "color"),
   }
 end
 
 local function SwipeSpecs()
   local r = Parts.Sub("icon")
-  return { P(r, "Cooldown shadow", "swipe", "bool"), P(r, "Run it backwards", "reverse", "bool"), P(r, "Bright line", "edge", "bool"),
-    P(r, "Show the game's numbers", "numbers", "bool") }
+  return { P(r, "Cooldown swipe", "swipe", "bool"), P(r, "Reverse swipe", "reverse", "bool"), P(r, "Swipe edge", "edge", "bool"),
+    P(r, "Game countdown numbers", "numbers", "bool") }
 end
 
 local function BarSpecs()
@@ -42,16 +42,16 @@ local function BarSpecs()
   local grad = function() return Parts.D().bar.gradient end
   return {
     P(r, "Style", "texture", "choice", { items = Parts.L("BAR_TEXTURES") }),
-    P(r, "Lies or stands", "orientation", "choice", { items = Items({ { "HORIZONTAL", "Lies flat" }, { "VERTICAL", "Stands up" } }), select = true }),
+    P(r, "Orientation", "orientation", "choice", { items = Items({ { "HORIZONTAL", "Horizontal" }, { "VERTICAL", "Vertical" } }), select = true }),
     P(r, "Colour", "color", "color"),
     P(r, "Background", "bg", "color"),
-    P(r, "Fill from the other side", "inverse", "bool"),
-    P(r, "Bright line at the end", "spark", "bool"),
+    P(r, "Reverse fill", "inverse", "bool"),
+    P(r, "Spark", "spark", "bool"),
     P(r, "Show icon", "icon", "bool"),
     P(r, "Icon side", "iconSide", "choice", { items = Items({ { "LEFT", "Left" }, { "RIGHT", "Right" } }), select = true, show = function() return Parts.D().bar.icon end }),
-    P(r, "Use two colours", "gradient", "bool"),
+    P(r, "Gradient", "gradient", "bool"),
     P(r, "Second colour", "color2", "color", { default = { 1, 0.2, 0.2, 1 }, show = grad }),
-    P(r, "Colours go", "gradientDir", "choice", { items = Parts.L("ORIENTATIONS"), default = "HORIZONTAL", show = grad }),
+    P(r, "Gradient direction", "gradientDir", "choice", { items = Parts.L("ORIENTATIONS"), default = "HORIZONTAL", show = grad }),
   }
 end
 
@@ -60,10 +60,10 @@ local function ProgressSpecs()
   local bg = function() return Parts.D().progress.bgShown ~= false end
   return {
     P(r, "Shape", "mode", "choice", { items = Parts.L("PROGRESS_MODES"), seg = true }),
-    P(r, "Which way it fills", "direction", "choice", { items = Parts.L("PROGRESS_DIRECTIONS"), show = function() return Parts.D().progress.mode == "linear" end }),
-    P(r, "Look of the fill", "texture", "choice", { items = Parts.L("PROGRESS_TEXTURES") }),
+    P(r, "Fill direction", "direction", "choice", { items = Parts.L("PROGRESS_DIRECTIONS"), show = function() return Parts.D().progress.mode == "linear" end }),
+    P(r, "Fill style", "texture", "choice", { items = Parts.L("PROGRESS_TEXTURES") }),
     P(r, "Colour", "color", "color"),
-    P(r, "Fill from the other side", "inverse", "bool"),
+    P(r, "Reverse fill", "inverse", "bool"),
     P(r, "Show background", "bgShown", "bool"),
     P(r, "Background colour", "bg", "color", { show = bg }),
   }
@@ -75,20 +75,20 @@ local function ModelSpecs()
     P(r, "Show", "source", "choice", { items = Parts.L("MODEL_SOURCES") }),
     P(r, "ID", "id", "number", { min = 0, width = 90, show = function() return Parts.D().model.source ~= "unit" end }),
     P(r, "Who", "unit", "choice", { items = Parts.L("HEALTH_UNITS"), show = function() return Parts.D().model.source == "unit" end }),
-    P(r, "Zoom in on the face", "zoom", "slider", { min = 0, max = 1 }),
-    P(r, "How far away", "distance", "slider", { min = 0.2, max = 4, step = 0.1 }),
-    P(r, "Turn it", "rotation", "slider", { min = 0, max = 360, step = 5 }),
+    P(r, "Face zoom", "zoom", "slider", { min = 0, max = 1 }),
+    P(r, "Distance", "distance", "slider", { min = 0.2, max = 4, step = 0.1 }),
+    P(r, "Rotation", "rotation", "slider", { min = 0, max = 360, step = 5 }),
   }
 end
 
 local function PictureSpecs()
   local r = Parts.Sub("texture")
   return {
-    P(r, "Picture file or number", "path", "text", { width = 220 }),
+    P(r, "Picture file or ID", "path", "text", { width = 220 }),
     P(r, "Colour", "color", "color"),
-    P(r, "Colour effect", "blend", "choice", { items = Items({ { "BLEND", "Normal" }, { "ADD", "Glowing" } }), seg = true }),
-    P(r, "Turn it", "rotation", "slider", { min = 0, max = 360, step = 5 }),
-    P(r, "Flip it", "mirror", "bool"),
+    P(r, "Blend mode", "blend", "choice", { items = Items({ { "BLEND", "Normal" }, { "ADD", "Glowing" } }), seg = true }),
+    P(r, "Rotation", "rotation", "slider", { min = 0, max = 360, step = 5 }),
+    P(r, "Mirror", "mirror", "bool"),
   }
 end
 
@@ -99,7 +99,7 @@ local function Remove(list, i) return function()
 end end
 
 local CODES = { { "%name", "Name" }, { "%stacks", "Stacks" }, { "%remaining", "Time left" }, { "%duration", "Total time" },
-  { "%value", "Value" }, { "%max", "Highest" }, { "%percent", "Percent" } }
+  { "%value", "Value" }, { "%max", "Max value" }, { "%percent", "Percent" } }
 
 local function CodeChips(root)
   return { label = "Add to the text", kind = "custom", keep = true, help = "The game fills these in for you. Click to add one, click again to take it out.",
@@ -127,7 +127,7 @@ local UNDER = Items({ { 1, "Under 1 sec" }, { 2, "Under 2 sec" }, { 3, "Under 3 
 
 function Parts.TimeSpecs(r)
   local function Has() local t = r() return t ~= nil and LP.Aura.Region.ShowsTime(t.text) end
-  return P(r, "Seconds look like", "decimals", "choice", { items = SECONDS, default = 1, seg = true, show = Has }),
+  return P(r, "Time format", "decimals", "choice", { items = SECONDS, default = 1, seg = true, show = Has }),
     P(r, "Show decimals", "decimalsUnder", "choice", { items = UNDER, default = 3, select = true, width = 150,
       help = "Before that you see whole seconds. From 1 minute on you see minutes, like 1:05.",
       show = function() return Has() and r().decimals ~= 0 end })
@@ -137,7 +137,7 @@ local function OwnSpecs(i, r)
   local function El() return r() or {} end
   return {
     P(r, "Text", "text", "text", { width = 200, placeholder = "Type the text here" }),
-    { label = "Stick to", kind = "choice", seg = true, help = "It moves along with what it sticks to. You can also drag it on your screen.",
+    { label = "Attach to", kind = "choice", seg = true, help = "It moves along with what it sticks to. You can also drag it on your screen.",
       items = function() return { { value = "on", label = B.Thing(R.cfg):gsub("^t", "T") }, { value = "off", label = "Nothing" } } end,
       get = function() return El().loose and "off" or "on" end,
       set = function(v)
@@ -147,7 +147,7 @@ local function OwnSpecs(i, r)
     { label = "Where", kind = "choice", select = true, width = 200, items = B.TEXT_SPOTS, show = function() return not El().loose end,
       get = function() local s = B.TextSpot(El()) return s and s.value end,
       set = function(v) B.StickText(El(), v) F.changed() end },
-    P(r, "Gone after (sec)", "seconds", "number", { min = 0, default = 0, help = "0 keeps it for as long as the snippet shows." }),
+    P(r, "Hide after (sec)", "seconds", "number", { min = 0, default = 0, help = "0 keeps it for as long as the snippet shows." }),
     Parts.TimeSpecs(r),
   }
 end
@@ -165,7 +165,7 @@ local function TextSpecs(i)
     P(r, "Show", "shown", "bool"),
     P(r, "Font", "font", "choice", { items = function() return B.FontList and B.FontList() or {} end }),
     P(r, "Size", "size", "number", { min = 6, max = 120 }),
-    P(r, "Edge of the letters", "outline", "choice", { items = Parts.L("OUTLINES") }),
+    P(r, "Text outline", "outline", "choice", { items = Parts.L("OUTLINES") }),
     P(r, "Colour", "color", "color"),
     P(r, "Align", "justify", "choice", { items = Parts.L("JUSTIFY"), default = "CENTER", seg = true }),
     P(r, "Offset X", "x", "number"), P(r, "Offset Y", "y", "number"),
@@ -250,10 +250,10 @@ end
 local function ExtraSpecs(i)
   local r = function() return Parts.D().extras[i] end
   return {
-    P(r, "Picture file or number", "path", "text", { width = 220 }),
+    P(r, "Picture file or ID", "path", "text", { width = 220 }),
     P(r, "Show", "shown", "bool"), P(r, "On top", "above", "bool"),
     P(r, "Colour", "color", "color"),
-    P(r, "Colour effect", "blend", "choice", { items = Parts.L("BLEND_MODES") }),
+    P(r, "Blend mode", "blend", "choice", { items = Parts.L("BLEND_MODES") }),
     P(r, "Width", "width", "number", { min = 1, max = 2000 }), P(r, "Height", "height", "number", { min = 1, max = 2000 }),
     P(r, "Position", "point", "choice", { items = Parts.L("POINTS") }),
     P(r, "Offset X", "x", "number"), P(r, "Offset Y", "y", "number"),
@@ -288,26 +288,26 @@ end
 local function PositionSpecs()
   local frame = function() return Parts.D().anchorTo == "frame" end
   return {
-    P(Parts.D, "Put it on", "anchorTo", "choice", { items = Parts.L("ANCHOR_TO"), default = "screen" }),
-    P(Parts.D, "Its name in the game", "anchorFrame", "text", { show = frame }),
+    P(Parts.D, "Attach to", "anchorTo", "choice", { items = Parts.L("ANCHOR_TO"), default = "screen" }),
+    P(Parts.D, "Frame name", "anchorFrame", "text", { show = frame }),
     P(Parts.D, "Position on screen", "point", "choice", { items = Parts.L("POINTS") }),
     KeepLoose(P(Parts.D, "Offset X", "x", "number")), KeepLoose(P(Parts.D, "Offset Y", "y", "number")),
-    P(Parts.D, "Which side goes there", "anchorPoint", "choice", { items = Parts.L("POINTS"), default = "CENTER" }),
-    P(Parts.D, "Total size", "scale", "slider", { min = 0.5, max = 3, default = 1, fmt = Percent }),
-    P(Parts.D, "Visibility", "alpha", "slider", { min = 0, max = 1, default = 1, fmt = Percent }),
-    P(Parts.D, "In front or behind", "strata", "choice", { items = Parts.L("STRATA") }),
+    P(Parts.D, "Anchor point", "anchorPoint", "choice", { items = Parts.L("POINTS"), default = "CENTER" }),
+    P(Parts.D, "Scale", "scale", "slider", { min = 0.5, max = 3, default = 1, fmt = Percent }),
+    P(Parts.D, "Opacity", "alpha", "slider", { min = 0, max = 1, default = 1, fmt = Percent }),
+    P(Parts.D, "Layer", "strata", "choice", { items = Parts.L("STRATA") }),
   }
 end
 
 local function ClonesSpecs()
   local r = Parts.Sub("clones")
   return {
-    P(r, "Which way they line up", "grow", "choice", { items = Parts.L("CLONE_GROW") }),
-    P(r, "Space between them", "space", "number", { min = -100, max = 200 }),
+    P(r, "Grow direction", "grow", "choice", { items = Parts.L("CLONE_GROW") }),
+    P(r, "Spacing", "space", "number", { min = -100, max = 200 }),
     P(r, "Columns", "columns", "number", { min = 1, max = 40, show = function() return (Parts.D().clones or {}).grow == "GRID" end }),
     P(r, "Sort", "sort", "choice", { items = Parts.L("CLONE_SORT") }),
-    P(r, "Most to show", "limit", "number", { min = 0, max = 40 }),
-    P(r, "Slide to a new place", "animate", "bool"),
+    P(r, "Max shown", "limit", "number", { min = 0, max = 40 }),
+    P(r, "Animate movement", "animate", "bool"),
   }
 end
 
@@ -325,11 +325,11 @@ local function AnimSpecs()
   local function plays(k) return function() local x = a() and a()[k] return x ~= nil and x.preset ~= nil and x.preset ~= "none" end end
   return {
     P(a, "When it appears", "start.preset", "choice", { items = AnimChoices("ANIM_START") }),
-    P(a, "How long (sec)", "start.duration", "slider", { min = 0.05, max = 2, default = 0.3, show = plays("start") }),
+    P(a, "Duration (sec)", "start.duration", "slider", { min = 0.05, max = 2, default = 0.3, show = plays("start") }),
     P(a, "While it shows", "main.preset", "choice", { items = AnimChoices("ANIM_MAIN") }),
     P(a, "Speed", "main.speed", "slider", { min = 0.25, max = 4, step = 0.25, default = 1, show = plays("main") }),
     P(a, "When it goes away", "finish.preset", "choice", { items = AnimChoices("ANIM_FINISH") }),
-    P(a, "How long (sec) ", "finish.duration", "slider", { min = 0.05, max = 2, default = 0.3, show = plays("finish") }),
+    P(a, "Duration (sec) ", "finish.duration", "slider", { min = 0.05, max = 2, default = 0.3, show = plays("finish") }),
   }
 end
 
@@ -366,7 +366,7 @@ function Parts.ShowParts()
     return out
   end
   add("Icon", "show:icon", IconSpecs(), For("icon"))
-  add("Cooldown shadow", "show:swipe", SwipeSpecs(), For("swipe"))
+  add("Cooldown swipe", "show:swipe", SwipeSpecs(), For("swipe"))
   add("Bar", "show:bar", BarSpecs(), For("bar"))
   add("Ring", "show:progress", ProgressSpecs(), For("progress"))
   add("Model", "show:model", ModelSpecs(), For("model"))

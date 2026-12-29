@@ -19,8 +19,8 @@ Type `/lp` to open or close LuaPad, or set a key for it in the game's key bindin
 <p><img src="docs/images/2-list.png" alt="The list: snippets in the groups Priest and Alerts, and two without a group" width="231"></p>
 
 - Click a snippet to change it. `Done` saves your changes and goes back to the list; `Ctrl + S` saves and stays.
-- The switch at the top turns a snippet on or off. Snippets that are on start again after you log in and after `/reload`.
-- Groups keep the list tidy. Click the arrow or the name of a group to fold it, click the rest of its row to open it, and use its switch to turn the whole group on or off.
+- The switch at the top enables or disables a snippet. Enabled snippets start again after you log in and after `/reload`.
+- Groups keep the list tidy. Click the arrow or the name of a group to fold it, click the rest of its row to open it, and use its switch to enable or disable the whole group.
 - Right-click a snippet or a group for more, like a copy, sharing or the trash.
 - A deleted snippet stays in the trash for 7 days. You can change that in `Settings` > `Snippets`.
 
@@ -93,7 +93,7 @@ A snippet reads like a sentence. Click a line to change it, and `+ Add` for a st
 
 <p><img src="docs/images/9-code.gif" alt="Typing two lines of Lua and running them once, with the result in the console" width="640"></p>
 
-`Run once` tries your code without switching the snippet on. When you save a snippet or switch it off, LuaPad cleans up its events, timers, frames and hooks.
+`Run once` tries your code without enabling the snippet. When you save or disable a snippet, LuaPad cleans up its events, timers, frames and hooks.
 
 These helpers work in every snippet:
 
@@ -123,7 +123,7 @@ A new snippet starts with this list as comments.
 
 - The line is marked and the message is under your code. `Copy error` copies it.
 - When that snippet is not open, a message on your screen names the snippet and the line. Click it to go there.
-- A snippet that gives more than 50 errors in one second switches itself off.
+- A snippet that gives more than 50 errors in one second is disabled.
 - Does a snippet get in your way? Hold `Shift` while the game loads, and none of them start.
 
 You can change all of this in `Settings` > `Safety and startup`.
@@ -132,11 +132,11 @@ You can change all of this in `Settings` > `Safety and startup`.
 
 - `Export` gives you a text to copy, for one snippet, a group or everything. Paste it under `+ New` > `Import` to add it.
 - `Share` puts a link in chat, or sends the snippet to your group, raid or guild.
-- What you add is on right away, also Lua code. Only add code from people you trust, or use `Look first` to read it. With `New snippets start on` set to `Off`, it waits until you switch it on.
+- What you add is enabled right away, also Lua code. Only add code from people you trust, or use `Look first` to read it. With `Enable new snippets` set to `Off`, it waits until you enable it.
 
 ## Settings
 
-The button at the top right opens the settings, with a search box. By default you see the options you need most; `How many options` > `Everything` shows the rest. `Theme` gives LuaPad other colours.
+The button at the top right opens the settings, with a search box. By default you see the options you need most; `Options shown` > `All` shows the rest. `Theme` gives LuaPad other colours.
 
 Some parts have a switch. A part that is off does not run, and you don't see it anywhere.
 

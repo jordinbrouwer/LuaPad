@@ -28,14 +28,14 @@ local ACTION_FIELDS = {
     end
     return list
   end } },
-  text = { { "text", "Text", "text" }, { "size", "Size", "number" }, { "color", "Colour", "color" }, { "duration", "Seconds", "number" } },
+  text = { { "text", "Text", "text" }, { "size", "Size", "number" }, { "color", "Colour", "color" }, { "duration", "Duration (sec)", "number" } },
   chat = { { "text", "Text", "text" } }, say = { { "text", "Text", "text" } }, speak = { { "text", "Text", "text" } },
-  flash = { { "color", "Colour", "color" }, { "duration", "Seconds", "number" } },
+  flash = { { "color", "Colour", "color" }, { "duration", "Duration (sec)", "number" } },
 }
 
 local LOAD_FIELDS = {
   { "combat", "In combat", "choice", "LOAD_COMBAT" }, { "group", "In a group", "choice", "LOAD_GROUP" },
-  { "mounted", "On a mount", "choice", "LOAD_YESNO" }, { "minLevel", "From level", "number" }, { "never", "Never show it", "bool" },
+  { "mounted", "On a mount", "choice", "LOAD_YESNO" }, { "minLevel", "Min level", "number" }, { "never", "Never show", "bool" },
 }
 
 local ANIM_FIELDS = { { "start", "ANIM_START" }, { "main", "ANIM_MAIN" }, { "finish", "ANIM_FINISH" } }

@@ -133,7 +133,7 @@ function App.SetEnabled(s, on)
   if on then
     local problem = LP.Incomplete(s)
     if problem then
-      if LP.Notice then LP.Notice("You can't switch it on yet", problem, "warn", 6) end
+      if LP.Notice then LP.Notice("You can't enable it yet", problem, "warn", 6) end
       return false
     end
   end
@@ -266,7 +266,7 @@ function App.Dot(s)
   if s.mode == "simple" and LP.Incomplete and LP.Incomplete(s) and not App.Adding(s) then return C.amber end
   if kind == "heavy" then return C.amber end
   if kind == "ok" then return C.dotOn end
-  return text == "Off" and C.dotOff or C.blue
+  return text == "Disabled" and C.dotOff or C.blue
 end
 
 function App.Refresh()

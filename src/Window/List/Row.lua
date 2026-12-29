@@ -68,7 +68,7 @@ local function RowEnter(self)
     self.count:Hide() self.switch:SetShown(self.hasSwitch)
     if self.hasSwitch then self.text:SetPoint("RIGHT", self.switch, "LEFT", -6, 0) end
     local on, total = LP.GroupCount(self.group)
-    LP.Tooltip.Show(self, "SIDE", self.group, (total or 0) > 0 and ("%d of %d switched on"):format(on, total) or "Nothing in it yet")
+    LP.Tooltip.Show(self, "SIDE", self.group, (total or 0) > 0 and ("%d of %d enabled"):format(on, total) or "Nothing in it yet")
   end
   if self.snippet and not List.dragging then
     local s = self.snippet

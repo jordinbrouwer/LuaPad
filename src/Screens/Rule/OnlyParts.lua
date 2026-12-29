@@ -58,35 +58,35 @@ function Parts.OnlyParts()
   local who = {
     P(Ld, "Role", "role", "multi", { items = roles }),
     H(P(Ld, "Spec", "spec", "multi", { items = Specs }), "spec"),
-    P(Ld, "From level", "minLevel", "number"), P(Ld, "Up to level", "maxLevel", "number"),
+    P(Ld, "Min level", "minLevel", "number"), P(Ld, "Max level", "maxLevel", "number"),
     P(Ld, "Race", "race", "multi", { items = Parts.L("LOAD_RACES") }),
     P(Ld, "Faction", "faction", "choice", { items = Parts.L("LOAD_FACTIONS"), seg = true, default = "any" }),
     List(Ld, "Character", "names", "text", { placeholder = "Names, with commas" }), List(Ld, "Realm", "realm", "text"),
     H(List(Ld, "Guild", "guild", "text"), "guild"),
   }
   local where = {
-    P(Ld, "What kind of place", "instance", "multi", { items = places }),
+    P(Ld, "Instance type", "instance", "multi", { items = places }),
     H(P(Ld, "Difficulty", "difficulty", "multi", { items = Parts.L("LOAD_DIFFICULTIES"), list = true }), "difficulty"),
     P(Ld, "In a boss fight", "encounter", "choice", { items = ANY_YES_NO, default = "any" }),
     List(Ld, "Zone names", "zones", "text", { placeholder = "Names, with commas" }),
-    H(List(Ld, "Dungeon or raid numbers (ID)", "instanceIds", "text"), "instanceIds"),
-    List(Ld, "Boss fight numbers (ID)", "encounterIds", "text"),
-    H(List(Ld, "Map numbers (ID)", "mapIds", "text"), "mapIds"),
+    H(List(Ld, "Dungeon or raid IDs", "instanceIds", "text"), "instanceIds"),
+    List(Ld, "Boss fight IDs", "encounterIds", "text"),
+    H(List(Ld, "Map IDs", "mapIds", "text"), "mapIds"),
     H(List(Ld, "Name above the minimap", "minimap", "text"), "minimap"),
-    H(List(Ld, "Zone group numbers (ID)", "zoneGroups", "text"), "zoneGroups"),
+    H(List(Ld, "Zone group IDs", "zoneGroups", "text"), "zoneGroups"),
   }
   local when = {
     P(Ld, "In combat", "combat", "choice", { items = ANY_YES_NO, default = "any" }),
     P(Ld, "In a group", "group", "choice", { items = Items({ { "any", "Doesn't matter" }, { "solo", "Solo" }, { "group", "Party or raid" }, { "party", "Party" }, { "raid", "Raid" } }), seg = true, default = "any" }),
-    P(Ld, "At least this many players", "groupMin", "number", { min = 1, max = 40 }),
-    P(Ld, "At most this many players", "groupMax", "number", { min = 1, max = 40 }),
+    P(Ld, "Min players", "groupMin", "number", { min = 1, max = 40 }),
+    P(Ld, "Max players", "groupMax", "number", { min = 1, max = 40 }),
     H(P(Ld, "Group leader", "leader", "choice", { items = Parts.L("LOAD_LEADER"), default = "any" }), "leader"),
     P(Ld, "On a mount", "mounted", "choice", { items = ANY_YES_NO, default = "any" }),
     H(P(Ld, "On a skyriding mount", "skyriding", "choice", { items = ANY_YES_NO, default = "any" }), "skyriding"),
     H(P(Ld, "In a vehicle", "vehicle", "choice", { items = Items({ { "any", "Allowed" }, { "no", "Never" } }), default = "any" }), "vehicle"),
     H(P(Ld, "Pet battle", "petBattle", "choice", { items = Items({ { "no", "Never" }, { "any", "Allowed" } }), default = "no" }), "petBattle"),
     P(Ld, "Alive or dead", "alive", "choice", { items = Parts.L("LOAD_ALIVE"), seg = true, default = "any" }),
-    P(Ld, "PvP is on", "pvp", "choice", { items = ANY_YES_NO, default = "any" }),
+    P(Ld, "PvP enabled", "pvp", "choice", { items = ANY_YES_NO, default = "any" }),
     H(P(Ld, "War mode", "warMode", "choice", { items = ANY_YES_NO, default = "any" }), "warMode"),
   }
   local gear = {
@@ -96,7 +96,7 @@ function Parts.OnlyParts()
     H(List(Ld, "I wear this kind of item", "itemTypes", "text", { placeholder = "Shields, Staves" }), "itemTypes"),
   }
   local adv = {
-    P(Ld, "Never show it", "never", "bool"),
+    P(Ld, "Never show", "never", "bool"),
   }
   return {
     { name = "Who", key = "only:who", specs = who }, { name = "Where", key = "only:where", specs = where },

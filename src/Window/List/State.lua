@@ -15,7 +15,7 @@ List.ROW_H = 34
 List.TOP = 38
 
 function W.StateWords(s)
-  if not s.enabled then return "Off", "It does nothing now. Open it to switch it on.", C.dim end
+  if not s.enabled then return "Disabled", "It does nothing now. Open it to enable it.", C.dim end
   local kind, text = LP.Status(s)
   if kind == "error" then return "Error", text .. ". Open it to see what went wrong.", C.red end
   local problem = s.mode == "simple" and LP.Incomplete and LP.Incomplete(s)

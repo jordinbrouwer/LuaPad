@@ -166,7 +166,7 @@ function K.Switch(parent, get, set, big)
     self:Refresh()
     if self:IsMouseOver() then self:ShowTip() end
   end)
-  K.Tip(b, function() return get() and "On" or "Off" end, nil, function() return get() and "Click to turn it off." or "Click to turn it on." end)
+  K.Tip(b, function() return get() and "Enabled" or "Disabled" end, nil, function() return get() and "Click to disable it." or "Click to enable it." end)
   b:Refresh()
   return b
 end

@@ -38,7 +38,7 @@ local NEWS = {
     "Listen to a sound before you pick it. Find your last colours and class colours faster.",
   } },
   { "Sharing", {
-    "Sharing is always on. You don't have to switch it on first.",
+    "Sharing is always on. You don't have to enable it first.",
     "Typing in chat? Shift + click a snippet or a group in the list to put a link there.",
     "Someone shares with you: choose Add, or look at it first. Nothing opens by itself.",
     "You see who got your snippet, and what to do when it didn't work.",
@@ -57,7 +57,7 @@ local NEWS = {
     "You can get back deleted snippets and older versions.",
     "See everything that is wrong in Settings > Problems.",
     "LuaPad checks a text before you import it.",
-    "LuaPad can save for you. Turn it on in Settings > Snippets.",
+    "LuaPad can save for you. Enable it in Settings > Snippets.",
     "LuaPad is one addon now. The other LuaPad folders in your AddOns list do nothing any more: you can delete them.",
     "The Extensions page is gone. Each switch now stands in Settings with its own settings, and Events is under Tools.",
   } },

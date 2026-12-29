@@ -26,7 +26,7 @@ function W.SnippetMenu(anchor, s, first)
   local function add(text, icon, onClick, sub) items[#items + 1] = { text = text, icon = icon, onClick = onClick, sub = sub } end
   add("Rename", "text", function() LP.SelectSnippet(s.id) if W.current.Rename then W.current.Rename() end end)
   add("Make a copy", "copy", function() local c = LP.Duplicate(s) if c then LP.SelectSnippet(c.id) end end)
-  if not first then add(s.enabled and "Turn off" or "Turn on", "eye", function() App.SetEnabled(s, not s.enabled) W.RefreshList() end) end
+  if not first then add(s.enabled and "Disable" or "Enable", "eye", function() App.SetEnabled(s, not s.enabled) W.RefreshList() end) end
   for _, it in ipairs(W.ShareItems(s)) do items[#items + 1] = it end
   local groups = {}
   local function to(text, icon, name) groups[#groups + 1] = { text = text, icon = icon, onClick = function()

@@ -13,7 +13,7 @@ local function Add(data)
   return s, s and n == 1 and not s.enabled
 end
 
-local STILL_OFF = "Switch it on when you want to use it."
+local STILL_OFF = "Enable it when you want to use it."
 function LP.SharePopup.Add(payload)
   local data, err = LP.Share.Parse(payload)
   if not data then return LP.Notice("That didn't work", err, "fail", 8) end

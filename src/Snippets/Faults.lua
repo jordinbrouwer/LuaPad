@@ -54,11 +54,11 @@ function Runtime.Fail(snippet, err, trace, kind)
       else
         return
       end
-      st.err = ("%s: more than %d errors per second. Last error: %s"):format(test and "Test stopped" or "Switched off", limit, text)
+      st.err = ("%s: more than %d errors per second. Last error: %s"):format(test and "Test stopped" or "Disabled", limit, text)
       st.line, st.kind = line, "runtime"
       if LP.Notice then
-        LP.Notice(("'%s' %s"):format(snippet.name or "?", test and "test stopped" or "switched off"),
-          ("It failed %d times in one second. Fix it, then %s."):format(limit, test and "run it again" or "switch it on again"), "fail", 10,
+        LP.Notice(("'%s' %s"):format(snippet.name or "?", test and "test stopped" or "disabled"),
+          ("It failed %d times in one second. Fix it, then %s."):format(limit, test and "run it again" or "enable it again"), "fail", 10,
           function() if LP.OpenSnippet then LP.OpenSnippet(snippet.id) end end)
       end
       if LP.OnAutoOff then LP.OnAutoOff(snippet) end

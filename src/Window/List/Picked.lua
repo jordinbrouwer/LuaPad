@@ -38,7 +38,7 @@ function W.PickedMenu(anchorFrame)
   K.Menu(anchorFrame, {
     { text = #chosen .. " selected", dim = true, icon = "blank", keep = true },
     { separator = true },
-    { text = allOn and "Turn off" or "Turn on", icon = "eye", onClick = function() List.BarAction("toggle") end },
+    { text = allOn and "Disable" or "Enable", icon = "eye", onClick = function() List.BarAction("toggle") end },
     { text = "Put in a group", icon = "layers", sub = MoveItems(chosen) },
     { text = "Export", icon = "share", onClick = function() List.BarAction("export") end },
     { text = "Delete", icon = "trash", sub = DeleteItems(chosen) },
@@ -116,7 +116,7 @@ function List.BuildBar(parent)
   bar.count:SetPoint("LEFT", 14, 0)
   local prev
   for _, it in ipairs({ { "none", "close", "Select nothing" }, { "ask", "trash", "Delete", "red" }, { "export", "share", "Export" },
-    { "move", "layers", "Put in a group" }, { "toggle", "eye", "Turn on or off" } }) do
+    { "move", "layers", "Put in a group" }, { "toggle", "eye", "Enable or disable" } }) do
     local b = K.IconButton(bar, it[2], "", function(self) List.BarAction(it[1], self) end, it[3], nil, it[4])
     b.forceIcon = true b:Arrange()
     if prev then b:SetPoint("RIGHT", prev, "LEFT") else b:SetPoint("RIGHT", -7, 0) end

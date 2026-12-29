@@ -17,7 +17,7 @@ function LP.Status(snippet)
     return "error", st.line and (label .. " · line " .. st.line) or label
   end
   if st and st.testRun and st.running then return "ok", "Test run" end
-  if not snippet.enabled then return "off", "Off" end
+  if not snippet.enabled then return "off", "Disabled" end
   if st and st.blocked then return "off", "Not needed now" end
   if not (st and st.running) then return "off", LP.safeMode and "Paused, because of the safe start" or "Not running" end
   if LP.Aura and LP.Aura.IsPaused(snippet.id) then return "paused", "The game hides this now. It comes back by itself." end

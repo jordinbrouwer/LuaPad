@@ -6,7 +6,7 @@ local Find = B.Find
 B.W = {
   when = "When", show = "Show", change = "Change it when", also = "Also do", only = "Only when",
   settings = "Settings", more = "More options", optional = "optional",
-  layer = "In front or behind", who = "Who", grey = "Grey", one_per_unit = "Show one for each player or enemy",
+  layer = "Layer", who = "Who", grey = "Grey", one_per_unit = "Show one for each player or enemy",
   all_of = "All of these", any_of = "Any of these", info_from = "Take name and time from",
   otherwise = "otherwise",
   op = { ["<"] = "less than", ["<="] = "at most", ["=="] = "exactly", [">="] = "at least", [">"] = "more than", ["~="] = "not" },

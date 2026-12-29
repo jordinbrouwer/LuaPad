@@ -21,11 +21,11 @@ end
 local PROP = {
   active = { "What it watches is true", "bool" },
   remaining = { "Time left (sec)", "number" }, duration = { "Total time", "number" },
-  stacks = { "Stacks", "number" }, value = { "Value", "number" }, max = { "Highest", "number" },
+  stacks = { "Stacks", "number" }, value = { "Value", "number" }, max = { "Max value", "number" },
   percent = { "Percent", "number" }, name = { "Name", "string" }, matches = { "How many were found", "number" },
   units = { "How many have it", "number" }, total = { "How many were checked", "number" }, unitName = { "Name of who has it", "string" },
-  spellId = { "Spell number (ID)", "number" }, debuffType = { "Debuff type", "choice", B.DEBUFF_TYPES },
-  charges = { "Charges", "number" }, maxCharges = { "Most charges", "number" },
+  spellId = { "Spell ID", "number" }, debuffType = { "Debuff type", "choice", B.DEBUFF_TYPES },
+  charges = { "Charges", "number" }, maxCharges = { "Max charges", "number" },
   usable = { "I can use it", "bool" }, inRange = { "I can reach it", "bool" }, noMana = { "Not enough mana or energy", "bool" },
   subevent = { "Combat log event", "string" }, sourceName = { "Who did it", "string" }, destName = { "Who got it", "string" },
   level = { "Level", "number" }, class = { "Class", "choice", B.CLASS_LIST }, classification = { "Rank (elite, rare...)", "choice", B.CLASSIFICATIONS },
@@ -77,10 +77,10 @@ B.TRIGGER_TYPES = {
       F("when", "Show when", "choice", B.AURA_SHOW),
       F("source", "Cast by", "choice", B.AURA_SOURCES),
       F("debuffTypes", "Debuff type", "multi", B.DEBUFF_TYPES, { showIf = { auraType = "HARMFUL" } }),
-      F("pattern", "Or the name has this in it", "text"),
-      F("matchRanks", "Count all ranks of the spell", "bool"),
+      F("pattern", "Name contains", "text"),
+      F("matchRanks", "Match all ranks", "bool"),
       F("stacksOp", "Stacks", "choice", B.OPS),
-      F("minStacks", "How many stacks", "number", nil, { min = 0 }),
+      F("minStacks", "Stack count", "number", nil, { min = 0 }),
       F("remOp", "Time left", "choice", B.OPS_ANY),
       F("remaining", "Seconds left", "number", nil, { min = 0, hideIf = { remOp = "any" } }),
       F("countOp", "How many have it", "choice", B.OPS_ANY, { showIf = { unit = B.GROUP_UNITS } }),
@@ -116,7 +116,7 @@ B.TRIGGER_TYPES = {
   { value = "slotcd", label = "Cooldown of something I wear", group = "Cooldowns and spells", fields = {
       F("slot", "Slot", "choice", B.EQUIP_SLOTS), CD_WHEN,
     }, defaults = { type = "slotcd", slot = 13, when = "ready" }, props = Props("remaining duration name") },
-  { value = "gcd", label = "Short wait after a spell (global cooldown)", group = "Cooldowns and spells", fields = {},
+  { value = "gcd", label = "Global cooldown", group = "Cooldowns and spells", fields = {},
     note = "Shows during the short wait after every spell.", defaults = { type = "gcd" }, props = Props("remaining duration") },
   { value = "overlay", label = "Spell glows (proc)", group = "Cooldowns and spells", fields = { F("spell", "Spell name", "spell") },
     defaults = { type = "overlay", spell = "" }, props = Props("name"), validate = NeedSpell },
@@ -197,7 +197,7 @@ B.TRIGGER_TYPES = {
     defaults = { type = "swing", hand = "main" }, props = Props("remaining duration") },
   { value = "encounter", label = "Boss fight", group = "Combat", aliases = "boss encounter", fields = {
       F("when", "When", "choice", B.ENCOUNTER_WHEN),
-      F("encounter", "Boss fight number (0 = all)", "number", nil, { min = 0 }),
+      F("encounter", "Boss fight ID (0 = all)", "number", nil, { min = 0 }),
       F("duration", "Show for (seconds)", "number", nil, { min = 0, hideIf = { when = "fight" } }),
     }, defaults = { type = "encounter", when = "fight", encounter = 0, duration = 5 },
     props = Props("remaining name value difficulty success") },
@@ -241,14 +241,14 @@ B.TRIGGER_TYPES = {
   { value = "money", label = "My gold", group = "Character", fields = OpValue("Gold", "value", { min = 0 }),
     defaults = { type = "money", op = ">=", value = 1000 }, props = Props("value"), validate = function(t) return NeedValue(t) end },
   { value = "currency", label = "Currency", group = "Character", fields = Fields(
-      F("currency", "Currency number (ID)", "number", nil, { min = 1, empty = true }), OpValue("Amount", "value", { min = 0 })),
+      F("currency", "Currency ID", "number", nil, { min = 1, empty = true }), OpValue("Amount", "value", { min = 0 })),
     defaults = { type = "currency", currency = 1792, op = ">=", value = 1 }, props = Props("value max name"),
     validate = function(t)
       if not (tonumber(t.currency) and tonumber(t.currency) > 0) then return "fill in the number of the currency." end
       return NeedValue(t)
     end },
   { value = "rep", label = "My reputation", group = "Character", fields = {
-      F("faction", "Faction number (0 = the one I follow)", "number", nil, { min = 0 }),
+      F("faction", "Faction ID (0 = the one I follow)", "number", nil, { min = 0 }),
       F("op", "Standing is", "choice", B.OPS_ANY), F("standing", "Standing", "choice", B.STANDINGS, { hideIf = ANY }),
     }, defaults = { type = "rep", faction = 0, op = ">=", standing = 8 }, props = Props("name value max standing") },
 
@@ -257,8 +257,8 @@ B.TRIGGER_TYPES = {
   { value = "equipped", label = "I wear a kind of item or a set", group = "Items and equipment", fields = {
       F("what", "What", "choice", B.EQUIP_WHAT),
       F("text", "Name of the kind or set (empty = any set)", "text", nil, { hideIf = { what = "itemset" } }),
-      F("setId", "Set number (ID)", "number", nil, { min = 1, empty = true, showIf = { what = "itemset" } }),
-      F("pieces", "At least this many pieces", "number", nil, { min = 1, showIf = { what = "itemset" } }),
+      F("setId", "Set ID", "number", nil, { min = 1, empty = true, showIf = { what = "itemset" } }),
+      F("pieces", "Min pieces", "number", nil, { min = 1, showIf = { what = "itemset" } }),
     }, defaults = { type = "equipped", what = "type", text = "Shields", pieces = 4 }, props = Props("name value"),
     validate = function(t)
       if t.what == "type" and Blank(t.text) then return "type what kind of item, like Shields." end
@@ -271,18 +271,18 @@ B.TRIGGER_TYPES = {
     props = Props("value name"), validate = Both(NeedItem, function(t) return NeedValue(t) end) },
   { value = "enchant", label = "Oil or poison on my weapon", group = "Items and equipment", fields = {
       F("hand", "Weapon", "choice", B.HANDS), F("when", "Show when it", "choice", B.AURA_WHEN),
-      F("enchant", "Enchant number (0 = all)", "number", nil, { min = 0 }),
+      F("enchant", "Enchant ID (0 = all)", "number", nil, { min = 0 }),
     }, defaults = { type = "enchant", hand = "main", when = "present", enchant = 0 }, props = Props("remaining stacks value") },
-  { value = "durability", label = "How broken my gear is", group = "Items and equipment", fields = Fields(
+  { value = "durability", label = "Gear durability", group = "Items and equipment", fields = Fields(
       F("what", "Look at", "choice", B.DURA_WHAT), OpValue("Percent", "percent", { min = 0, max = 100 })),
     defaults = { type = "durability", what = "lowest", op = "<", percent = 20 }, props = Props("value percent"),
     validate = function(t) return NeedValue(t, "percent") end },
-  { value = "bags", label = "Free space in my bags", group = "Items and equipment", fields = OpValue("Free places", "value", { min = 0 }),
+  { value = "bags", label = "Free space in my bags", group = "Items and equipment", fields = OpValue("Free slots", "value", { min = 0 }),
     defaults = { type = "bags", op = "<", value = 5 }, props = Props("value max percent"), validate = function(t) return NeedValue(t) end },
 
   { value = "location", label = "Where I am", group = "World and group", fields = {
       F("names", "Zones (with commas)", "text"), F("subzones", "Places in a zone (with commas)", "text"),
-      F("maps", "Map numbers (with commas)", "text"),
+      F("maps", "Map IDs (with commas)", "text"),
     }, defaults = { type = "location", names = "", subzones = "", maps = "" }, props = Props("name zone subzone value"),
     validate = function(t)
       if Blank(t.names) and Blank(t.subzones) and Blank(t.maps) then return "type a zone, a place or a map number." end
@@ -291,7 +291,7 @@ B.TRIGGER_TYPES = {
     note = "Shows as long as the ready check is open.", defaults = { type = "readycheck" }, props = Props("remaining name") },
   { value = "event", label = "Something happens", group = "World and group", fields = {
       F("event", "What", "choice", B.EVENT_KEYS),
-      F("spell", "Spell number (ID)", "spell", nil, { showIf = { event = "cast" } }),
+      F("spell", "Spell ID", "spell", nil, { showIf = { event = "cast" } }),
       F("resource", "Resource", "choice", B.RESOURCES, { showIf = { event = "resource_gain" } }),
       F("city", "City", "choice", B.CITIES, { showIf = { event = "city" } }),
       F("seconds", "Every (seconds)", "number", nil, { min = 1, showIf = { event = "timer" } }),
@@ -300,7 +300,7 @@ B.TRIGGER_TYPES = {
   { value = "chat", label = "Chat message", group = "World and group", fields = {
       F("text", "Word or text", "text"), F("match", "Message", "choice", B.CHAT_MATCH),
       F("from", "Where", "choice", B.CHAT_FROM),
-      F("hide", "Hide it from my chat", "bool", nil, { hideIf = { from = "hidden" } }), DURATION,
+      F("hide", "Hide from chat", "bool", nil, { hideIf = { from = "hidden" } }), DURATION,
     }, defaults = { type = "chat", from = "any", match = "contains", text = "", duration = 10 }, props = Props("remaining name message") },
 
   { value = "code", label = "My own check (Lua)", group = "Your own", fields = {
@@ -315,7 +315,7 @@ local OWN_OPPOSITE = { aura = true, cooldown = true, itemcd = true, slotcd = tru
   totem = true, stance = true, enchant = true }
 for _, def in ipairs(B.TRIGGER_TYPES) do
   if not OWN_OPPOSITE[def.value] then
-    def.fields[#def.fields + 1] = F("invert", "Show when NOT so", "bool", nil,
+    def.fields[#def.fields + 1] = F("invert", "Invert", "bool", nil,
       { help = "Turns it around. With a list of zones, for example, it shows everywhere except there." })
   end
 end

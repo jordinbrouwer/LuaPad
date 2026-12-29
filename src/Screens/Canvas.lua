@@ -535,7 +535,7 @@ function V.Menu(anchor, s, v, own, picked)
   end
   if own and not list then
     local loose, thing = s.cfg.display.texts[own].loose, B.Thing(s.cfg)
-    add((loose and "Stick to " or "Let go of ") .. thing, "pin", function()
+    add((loose and "Attach to " or "Detach from ") .. thing, "pin", function()
       Clear()
       Pick(s, nil, own)
       if loose then B.StickText(R.cfg.display.texts[own], "RIGHT") else V.LooseText(own) end

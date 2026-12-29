@@ -214,7 +214,7 @@ end
 
 function Load.Check(load)
   if type(load) ~= "table" then return true end
-  if load.never then return false, "switched off (never)" end
+  if load.never then return false, "disabled (Never show)" end
   if load.combat == "yes" and not inCombat then return false, "only in combat" end
   if load.combat == "no" and inCombat then return false, "only out of combat" end
   if not GroupOK(load.group) then return false, "group" end

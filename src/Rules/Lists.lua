@@ -195,8 +195,8 @@ B.STRATA = {
 }
 
 B.ORIENTATIONS = {
-  { value = "HORIZONTAL", label = "Lies flat" },
-  { value = "VERTICAL", label = "Stands up" },
+  { value = "HORIZONTAL", label = "Horizontal" },
+  { value = "VERTICAL", label = "Vertical" },
 }
 
 B.BLEND_MODES = {

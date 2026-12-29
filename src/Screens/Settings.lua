@@ -8,7 +8,7 @@ local root, search
 local cat = "Interface"
 -- A name that starts with LuaPad_ is the switch of that part; its settings come right under it.
 local SECTIONS = {
-  Interface = { { "Look", "theme", "buttonLabels", "simpleMode" },
+  Interface = { { "Appearance", "theme", "buttonLabels", "simpleMode" },
     { "Window", "windowScale", "windowAlpha", "fadeAway", "lockWindow", "openSide" },
     { "Behaviour", "escapeCloses", "showKeys" },
     { "Minimap button", "LuaPad_Minimap", "minimapLeft", "minimapRight", "minimapMiddle", "minimapShift", "minimapCtrl", "minimapAlt", "minimapReset" } },
@@ -18,8 +18,8 @@ local SECTIONS = {
     { "Glow and flash", "flashColor", "flashStrength", "glowColor", "glowThickness", "glowSeconds" },
     { "Speech", "LuaPad_Speech", "ttsVoice", "ttsVolume", "speechRate", "testVoice" } },
   ["Safety and startup"] = { { "Errors", "errorPopup", "errorPopupTime", "errorSound", "autoOffErrors" },
-    { "Speed", "LuaPad_PerfMonitor", "heavyMs" }, { "Startup", "safeKey", "loginDelay" } },
-  Code = { { "Typing", "tabWidth", "autoClose", "undoSteps" }, { "Showing", "codeFontSize", "highlightLine", "matchBrackets", "watchMax" },
+    { "Performance", "LuaPad_PerfMonitor", "heavyMs" }, { "Startup", "safeKey", "loginDelay" } },
+  Code = { { "Typing", "tabWidth", "autoClose", "undoSteps" }, { "Display", "codeFontSize", "highlightLine", "matchBrackets", "watchMax" },
     { "Help", "LuaPad_CodeAssist" }, { "Running", "testFiresEvents" } },
 }
 local switches
@@ -57,7 +57,7 @@ local function SwitchExtension(e, on)
   LP.Extensions.SetEnabled(e.addon, on)
   if LP.Window.ExtensionsChanged then LP.Window.ExtensionsChanged() end
   UI.Refresh()
-  if LP.Notice then LP.Notice(e.title, on and "Switched on" or "Switched off", "done", 4) end
+  if LP.Notice then LP.Notice(e.title, on and "Enabled" or "Disabled", "done", 4) end
 end
 
 local function Query() return (search.edit:GetText() or ""):lower() end
