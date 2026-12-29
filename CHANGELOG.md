@@ -1,7 +1,13 @@
 # Changelog
 Written by the release pipeline from the commits; see `CONTRIBUTING.md`.
 
-## [Unreleased](https://github.com/jordinbrouwer/LuaPad/compare/2.0.0...main)
+## [Unreleased](https://github.com/jordinbrouwer/LuaPad/compare/2.0.1...main)
+
+## [2.0.1 (2026-12-29)](https://github.com/jordinbrouwer/LuaPad/releases/tag/2.0.1)
+
+### Fixed
+- Show in the game's addon list what LuaPad does now. ([3712638](https://github.com/jordinbrouwer/LuaPad/commit/37126388c8e7f99b2f9afaadb52759008371d9cb))
+- Make the logo green like the rest of LuaPad. ([f1ddfdd](https://github.com/jordinbrouwer/LuaPad/commit/f1ddfdd33daafaa14bbe463b6336b38d8e54b5b6))
 
 ## [2.0.0 (2026-12-29)](https://github.com/jordinbrouwer/LuaPad/releases/tag/2.0.0)
 
