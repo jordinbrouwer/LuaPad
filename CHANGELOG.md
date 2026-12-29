@@ -1,7 +1,13 @@
 # Changelog
 Written by the release pipeline from the commits; see `CONTRIBUTING.md`.
 
-## [Unreleased](https://github.com/jordinbrouwer/LuaPad/compare/2.0.2...main)
+## [Unreleased](https://github.com/jordinbrouwer/LuaPad/compare/2.0.3...main)
+
+## [2.0.3 (2026-12-29)](https://github.com/jordinbrouwer/LuaPad/releases/tag/2.0.3)
+
+### Fixed
+- Use clearer and more consistent names for settings and options. ([df76659](https://github.com/jordinbrouwer/LuaPad/commit/df766599f17782bf662567e994cb3c1079466eaa))
+- Keep the text of a bar beside its icon when the icon grows or changes side. ([eee4435](https://github.com/jordinbrouwer/LuaPad/commit/eee4435ac46752ca41c6e39379ae309cd0b2d47c))
 
 ## [2.0.2 (2026-12-29)](https://github.com/jordinbrouwer/LuaPad/releases/tag/2.0.2)
 
