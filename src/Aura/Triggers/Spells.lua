@@ -48,16 +48,18 @@ T.types.usable = {
   end,
   -- Range has no event.
   every = function(t) return t.check ~= "usable" and 0.25 or nil end,
-  read = function(t)
+  read = function(t, mem, event)
     local spell = SpellArg(t.spell)
     local name, icon = T.SpellInfo(spell)
     local usable, noMana = IsUsable(spell)
     local range = InRange(spell, name)
     if Secret(usable) or Secret(noMana) or Secret(range) then return nil end
-    usable, range = usable and true or false, range == true
+    -- The game also calls a spell usable while it is on cooldown. Any other event can come before the one that tells the global cooldown apart.
+    local onCd = T.OnCooldown(spell, mem, event == "SPELL_UPDATE_COOLDOWN" and event or "SPELLS_CHANGED") or false
+    usable, range = usable and not onCd and true or false, range == true
     local on
     if t.check == "range" then on = range elseif t.check == "both" then on = usable and range else on = usable end
-    return { active = on, name = name, icon = icon, usable = usable, inRange = range, noMana = noMana and true or false }
+    return { active = on, name = name, icon = icon, usable = usable, inRange = range, noMana = noMana and true or false, poll = onCd }
   end,
 }
 

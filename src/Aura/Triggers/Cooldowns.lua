@@ -16,6 +16,7 @@ local function OnCooldown(spell, mem, event)
   mem.on = info.isActive and not mem.gcd
   return mem.on
 end
+T.OnCooldown = OnCooldown
 
 local function Try(name, ...)
   local ok, v = pcall(C_Spell[name] or error, ...)

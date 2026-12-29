@@ -123,7 +123,7 @@ B.TRIGGER_TYPES = {
   { value = "usable", label = "Can I use a spell, or reach my target", group = "Cooldowns and spells", fields = {
       F("spell", "Spell name", "spell"),
       F("check", "Check", "choice", B.USABLE_CHECK),
-    }, defaults = { type = "usable", spell = "", check = "usable", invert = false },
+    }, note = "\"I can use it\" means enough mana, rage or energy, and not on cooldown.", defaults = { type = "usable", spell = "", check = "usable", invert = false },
     props = Props("usable inRange noMana name"), validate = NeedSpell },
   { value = "spellknown", label = "I know this spell", group = "Cooldowns and spells", fields = {
       F("spell", "Spell name", "spell"), F("when", "Show when it is", "choice", B.KNOWN),
