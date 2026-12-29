@@ -1,7 +1,7 @@
 ## Interface: 120107, 16001
 
 ## Title: LuaPad
-## Notes: Paste and run your own Lua snippets, with line-accurate error reporting.
+## Notes: Build your own alerts, timers and bars by clicking them together, or write your own Lua in game.
 ## IconTexture: Interface\AddOns\LuaPad\LuaPad
 ## Version: @project-version@
 ## Author: Jordin
