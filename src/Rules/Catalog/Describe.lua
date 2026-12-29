@@ -83,7 +83,7 @@ local function ChangeWord(ch)
   if MAIN_COLOUR[path] then return ColourName(v) end
   if path == "scale" then return (tonumber(v) or 1) < 1 and "smaller" or "bigger" end
   if path == "alpha" then return (tonumber(v) or 0) <= 0 and "hidden" or (tonumber(v) or 0) < 1 and "faded" or "fully visible" end
-  if path == "icon.desaturate" then return v and Low(W.grey) or "in colour" end
+  if path == "icon.desaturate" then return v and "grey" or "in colour" end
   if path == "icon.desaturateInactive" then return nil, v and "a grey icon when off" or "no grey icon when off" end
   local part, key = path:match("^(%a+)%.(%a+)$")
   if NOUNS[part] and key == "shown" then return nil, (v and "a " or "no ") .. NOUNS[part] end

@@ -116,7 +116,7 @@ B.DISPLAY_FIELDS = {
   { key = "position", label = "Position", aliases = "anchor point x y scale opacity alpha" },
   { key = "strata", word = "layer", aliases = "strata" },
   { key = "attach", label = "Attach to something", aliases = "anchor frame nameplate" },
-  { key = "desaturate", word = "grey", aliases = "desaturate", path = "icon.desaturate", kinds = { icon = true, bar = true } },
+  { key = "desaturate", label = "Desaturate", aliases = "grey", path = "icon.desaturate", kinds = { icon = true, bar = true } },
   { key = "ticks", label = "Lines and extra pictures", aliases = "texture textures" },
   { key = "clones", word = "one_per_unit", aliases = "clones" },
   { key = "anim", label = "Animations", aliases = "start main finish" },

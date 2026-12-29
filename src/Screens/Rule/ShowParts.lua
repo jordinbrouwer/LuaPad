@@ -24,9 +24,9 @@ local function IconSpecs()
     P(r, "Icon ID or file", "texture", "text", { width = 160, show = function() return Parts.D().icon.source == "fixed" end }),
     P(r, "Zoom", "zoom", "slider", { min = 0, max = 0.5, step = 0.05 }),
     P(r, "Keep aspect ratio", "keepAspect", "bool"),
-    P(r, "Always grey", "desaturate", "bool"),
-    P(r, "Grey when inactive", "desaturateInactive", "bool"),
-    P(r, "Grey amount", "desaturation", "slider", { min = 0, max = 1, default = 1, show = function() local i = Parts.D().icon return i.desaturate or i.desaturateInactive end }),
+    P(r, "Desaturate", "desaturate", "bool"),
+    P(r, "Desaturate when inactive", "desaturateInactive", "bool"),
+    P(r, "Desaturation", "desaturation", "slider", { min = 0, max = 1, default = 1, show = function() local i = Parts.D().icon return i.desaturate or i.desaturateInactive end }),
     P(r, "Colour", "tint", "color"),
   }
 end
