@@ -1,7 +1,12 @@
 # Changelog
 Written by the release pipeline from the commits; see `CONTRIBUTING.md`.
 
-## [Unreleased](https://github.com/jordinbrouwer/LuaPad/compare/1.0.0...main)
+## [Unreleased](https://github.com/jordinbrouwer/LuaPad/compare/2.0.0...main)
+
+## [2.0.0 (2026-12-29)](https://github.com/jordinbrouwer/LuaPad/releases/tag/2.0.0)
+
+### Added
+- Rebuild LuaPad with a new window, snippets without code and buffs drawn by the game (#1). ([fc54850](https://github.com/jordinbrouwer/LuaPad/commit/fc54850b0c484860d58520a211bf99e6821a47fe))
 
 ## [1.0.0 (2026-11-10)](https://github.com/jordinbrouwer/LuaPad/releases/tag/1.0.0)
 
