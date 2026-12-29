@@ -3,7 +3,6 @@ local K = LP.Look
 local Suggest = K.Suggest
 local C = LP.Look.C
 
--- f.onEnter: what Enter does, like the main button next to the box.
 function K.Input(parent, width, get, set, numeric, placeholder, iconFor, suggest)
   local f = K.Boxed(CreateFrame("Frame", nil, parent))
   f:SetSize(width or 190, K.CTRL_H)

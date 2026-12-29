@@ -83,7 +83,6 @@ function Suggest.Open(owner, list) Sug():Open(owner, list) end
 function Suggest.IsOpen(owner) return sug ~= nil and sug:IsShown() and sug.owner == owner end
 function Suggest.Hide() if sug then sug:Hide() end end
 function Suggest.Count() return sug.list and #sug.list or 0 end
--- What is typed is already the whole name.
 function Suggest.Same(text)
   local it = sug.list and sug.list[sug.sel or 1]
   return it ~= nil and tostring(it.value or it.label):lower() == strtrim(text or ""):lower()

@@ -125,7 +125,6 @@ local SECONDS = Items({ { 0, "3" }, { 1, "2.5" }, { 2, "2.50" } })
 local UNDER = Items({ { 1, "Under 1 sec" }, { 2, "Under 2 sec" }, { 3, "Under 3 sec" }, { 5, "Under 5 sec" }, { 10, "Under 10 sec" },
   { 20, "Under 20 sec" }, { 30, "Under 30 sec" }, { 0, "The whole time" } })
 
--- How the time in a text looks. Only there when the text has a time in it.
 function Parts.TimeSpecs(r)
   local function Has() local t = r() return t ~= nil and LP.Aura.Region.ShowsTime(t.text) end
   return P(r, "Seconds look like", "decimals", "choice", { items = SECONDS, default = 1, seg = true, show = Has }),
@@ -212,7 +211,6 @@ end
 function Parts.CopyText(i)
   local texts = Parts.D().texts
   local new = LP.DeepCopy(texts[i])
-  -- a bit lower, or it lies on top of the first one
   new.y = (tonumber(new.y) or 0) - (tonumber(new.size) or 14) - 4
   texts[#texts + 1] = new
   R.opt, R.open, R.openPhase, R.openItem = nil, "text", nil, #texts
@@ -273,7 +271,6 @@ end
 
 local function Percent(v) return math.floor(v * 100 + 0.5) .. "%" end
 
--- A loose text stays where it is when the icon gets another place.
 local function KeepLoose(spec)
   local set = spec.set
   spec.set = function(v)

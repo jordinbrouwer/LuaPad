@@ -94,7 +94,6 @@ local function Row(i)
   return r
 end
 
--- Under the list of results: which key does what, as far as it fits.
 local function BuildKeys()
   local keys = CreateFrame("Frame", nil, panel)
   keys:SetPoint("BOTTOMLEFT", 1, 0) keys:SetPoint("BOTTOMRIGHT", -1, 0)

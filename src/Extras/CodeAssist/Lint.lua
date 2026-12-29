@@ -121,7 +121,6 @@ LuaPad.Extensions.Add("LuaPad_CodeAssist", function()
     return value
   end
 
-  -- Code for other versions of the game can never run here, so it isn't checked.
   local function DeadRanges(clean, known)
     local dead, stack = {}, {}
     for pos, word in clean:gmatch("()([%a_][%w_]*)") do

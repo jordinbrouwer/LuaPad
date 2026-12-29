@@ -40,7 +40,6 @@ end
 
 local FILL = { RIGHT = { "HORIZONTAL", false }, LEFT = { "HORIZONTAL", true }, UP = { "VERTICAL", false }, DOWN = { "VERTICAL", true } }
 
--- A bar for a straight progress with a time only the game may read.
 function Region.ProgressBar(r)
   local pr = r.prog
   local sb = pr.sb

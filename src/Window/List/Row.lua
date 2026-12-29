@@ -24,7 +24,6 @@ end
 
 local WORDS = { sound = "Sound", speak = "Sound", chat = "Chat", say = "Chat", emote = "Chat" }
 
--- What a snippet without anything to see does, in one word.
 local function DoesWord(s)
   if s.mode ~= "simple" then return "Code" end
   for _, list in pairs(s.cfg and s.cfg.actions or {}) do
@@ -94,7 +93,6 @@ local function RowLeave(self)
   LP.Tooltip.Hide(self)
 end
 
--- While you type in chat, Shift + click puts a link there, the same as with an item.
 local function LinkInChat(item)
   local T = LP.Transfer
   if not (T and IsModifiedClick("CHATLINK") and T.ChatBox()) then return false end
@@ -108,7 +106,6 @@ local function OnGroupName(r)
   return x <= r.text:GetLeft() + math.min(r.text:GetStringWidth(), r.text:GetWidth()) + 6
 end
 
--- The arrow and the name fold the group, the rest of the row opens it.
 local function ClickGroup(self, button)
   if button == "RightButton" then return W.GroupMenu(self, self.group) end
   if LinkInChat({ group = self.group }) then return end
@@ -155,7 +152,6 @@ local function ClickSnippet(self, button)
   end
   if IsShiftKeyDown() and List.anchor then return PickRange(s) end
   local several = next(List.picked) ~= nil
-  -- One of the picked ones opens, and they all stay picked.
   if not (List.picked[s] and next(List.picked, next(List.picked))) then wipe(List.picked) end
   if s == App.Current() and (W.currentName == "rule" or W.currentName == "lua") then
     List.kb = nil

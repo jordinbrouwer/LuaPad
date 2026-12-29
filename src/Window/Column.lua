@@ -16,10 +16,8 @@ function W.ListWidth()
   return W.ListSaved()
 end
 
--- The list stays where it is; a snippet opens on this side of it.
 function W.OpensRight() return LP.Setting("openSide") == "right" end
 
--- The strip along the bottom of the list, from the line next to it to the edge of the window.
 function W.DockWidth()
   if W.Alone() then return W.frame:GetWidth() - 2 end
   return W.ListWidth() + PAD + (W.Mode() == "slim" and PAD or GAP) - 2

@@ -4,14 +4,12 @@ LuaPad.Extensions.Add("LuaPad_Sharing", function()
 
   local OFFER_LIFETIME = 24 * 60 * 60
 
-  -- Saved, so a link in chat still works after /reload.
   local function Offers()
     LuaPadDB.offers = LuaPadDB.offers or {}
     for key, offer in pairs(LuaPadDB.offers) do if time() > offer.expires then LuaPadDB.offers[key] = nil end end
     return LuaPadDB.offers
   end
 
-  -- A long name would not fit in one message. The cut never ends halfway a letter.
   local function Short(text, max)
     if #text <= max then return text end
     return (text:sub(1, max):gsub("[\192-\255]?[\128-\191]*$", ""))
@@ -34,7 +32,6 @@ LuaPad.Extensions.Add("LuaPad_Sharing", function()
     return snippet and LP.Share.Export(snippet) or nil
   end
 
-  -- Your own link: shows the snippet or group it is about.
   function Transfer.OpenOwn(name)
     local offer = Offers()[(name or ""):lower()]
     if offer and offer.group and LP.Group(offer.group) then
@@ -59,7 +56,6 @@ LuaPad.Extensions.Add("LuaPad_Sharing", function()
     return ("[LuaPad: %s - %s]"):format(Transfer.Me(), label)
   end
 
-  -- The box you type in chat with, when you are typing there.
   function Transfer.ChatBox()
     local getActive = (ChatFrameUtil and ChatFrameUtil.GetActiveWindow) or ChatEdit_GetActiveWindow
     return getActive and getActive() or nil

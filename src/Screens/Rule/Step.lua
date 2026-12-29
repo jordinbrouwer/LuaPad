@@ -7,7 +7,6 @@ local ui = LP.RuleState.ui
 
 local INSIDE = 12
 
--- The options of the open line, in a box under it.
 function R.OpenBox(key)
   local top, x = ui.y - 2, R.PAD + INSIDE
   local w = ui.width - 2 * x

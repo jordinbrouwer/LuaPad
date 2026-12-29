@@ -311,7 +311,6 @@ B.TRIGGER_TYPES = {
     props = Props("remaining stacks value max percent name") },
 }
 
--- These already have the opposite in their own choices.
 local OWN_OPPOSITE = { aura = true, cooldown = true, itemcd = true, slotcd = true, cdm = true, spellknown = true, talent = true,
   totem = true, stance = true, enchant = true }
 for _, def in ipairs(B.TRIGGER_TYPES) do

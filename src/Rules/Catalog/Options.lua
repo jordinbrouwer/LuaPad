@@ -187,7 +187,6 @@ function B.ApplyOptions(cfg)
       for _, path in ipairs(type(opt.bind) == "table" and opt.bind or {}) do
         local target = allowed[path]
         if target and fits[target.type] then
-          -- Until someone fills the option in, the rule's own value counts.
           local x = config[opt.key] ~= nil and Coerce(v, target.type) or nil
           if x ~= nil then
             local parts = {}

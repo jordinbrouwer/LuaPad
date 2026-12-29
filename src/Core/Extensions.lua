@@ -49,7 +49,6 @@ Ext.LIST = {
 local byAddon = {}
 for _, e in ipairs(Ext.LIST) do byAddon[e.addon] = e end
 
--- Each part is in the files of LuaPad, but its code only starts when it is on and needed.
 local parts, loaded = {}, {}
 function Ext.Add(addon, run)
   parts[addon] = parts[addon] or {}
@@ -128,7 +127,6 @@ end
 
 Ext.Available = Ext.IsEnabled
 
--- window: the window is being built, so what only it uses starts too.
 function Ext.LoadBackground(window)
   for _, e in ipairs(Ext.LIST) do
     if (e.autoLoad or window and e.eager) and not Ext.IsLoaded(e.addon) and Ext.Available(e.addon) then Ext.Load(e.addon) end

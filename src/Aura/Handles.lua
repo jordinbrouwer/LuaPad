@@ -9,7 +9,6 @@ local WHITE = "Interface\\Buttons\\WHITE8X8"
 local LEVEL = 900
 
 local handle, guides, guideV, guideH, keys, watch
--- What is being moved: display (its place and size), unit, bounds, move, grow and click.
 local target
 local active = false
 local padL, padR, padT, padB = 0, 0, 0, 0
@@ -67,7 +66,6 @@ local function Nearest(value, list)
   return best
 end
 
--- Moves everything you picked, when that is more than one. block: how far all of it sticks out of the handle.
 local together, block, words
 
 local function Pads()
@@ -152,7 +150,6 @@ local function ShowDots(list, on)
   for i = #(list or {}) + 1, #dots do dots[i]:Hide() end
 end
 
--- The spot of the icon that is close enough to stick to.
 local function NearSpot(list, left, bottom)
   local w, h = Size()
   local x, y = left + w / 2 - UIParent:GetWidth() / 2, bottom + h / 2 - UIParent:GetHeight() / 2
@@ -237,7 +234,6 @@ local function Drop()
   LetGo()
 end
 
--- Follows the mouse until the button is up, once it moved this far. click: what to do when it did not move.
 function Handles.Grab(slack, click)
   if not (handle and target and handle:GetLeft()) then return end
   SetActive(true)
@@ -273,7 +269,6 @@ function Handles.Grab(slack, click)
   end)
 end
 
--- Tells the target how many times bigger it has to be than when you took the corner.
 local function Resize(corner)
   local scale = UIParent:GetEffectiveScale()
   local mx, my = GetCursorPosition()
@@ -397,7 +392,6 @@ local function PlaceSpots()
   watch:SetShown(n > 0)
 end
 
--- The other things on screen, that you can click to change those instead.
 function Handles.SetOthers(list)
   if not watch then
     watch = CreateFrame("Frame", nil, UIParent)
@@ -484,7 +478,6 @@ local function BuildGuides()
   ShowGuides(false)
 end
 
--- Shows the handle on t, or takes it away. The same t again keeps it as it is, also while you drag.
 function Handles.Show(t)
   if not t and not handle then return end
   if not handle then

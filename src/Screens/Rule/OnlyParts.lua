@@ -25,7 +25,6 @@ end
 
 local THESE = { { value = false, label = "Only these" }, { value = true, label = "Not these" } }
 
--- A list of names, with in front of it whether it must be one of them or none of them.
 local function List(root, label, key, kind, extra)
   local val = P(root, label, key, kind, extra)
   local no = P(root, label, key .. "Not", "choice", { default = false })

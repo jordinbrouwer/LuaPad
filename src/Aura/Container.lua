@@ -49,7 +49,7 @@ local function TextPlan(el, i, names, name, icon)
       if #names ~= 1 then n = 9 end
       return key == "name" and (name or tostring(names[1] or "")) or Region.Expand("%icon", { icon = icon })
     end
-    if Region.Known(key) then return "" end -- a buff has no such value
+    if Region.Known(key) then return "" end
   end)
   if n > 1 or live == "time" and text:find("[{}]") then return nil end
   return { live = live, text = out, times = times }
@@ -75,7 +75,6 @@ local function Grouped(snippet)
   return dyn and (Num(dyn.limit, 0) > 0 or (dyn.sort or "none") ~= "none") or false
 end
 
--- nil when the game can draw it, else why not. Only the settings count, so the note in the editor is right at any time.
 function Container.Why(cfg, i, snippet)
   local t = cfg.triggers[i]
   local auras = 0
@@ -125,7 +124,6 @@ function Container.Learn(name, id, duration)
   if duration then ids[id] = duration > 0 or 0 elseif ids[id] == nil then ids[id] = true end
 end
 
--- Returns the numbers, whether they are sure, the first name without one, and whether it has no time.
 function Container.Ids(t)
   local out, sure, missing, timeless = {}, true, nil, false
   local seen = type(LuaPadDB) == "table" and type(LuaPadDB.auraIds) == "table" and LuaPadDB.auraIds or {}
@@ -186,7 +184,6 @@ local function Animate(button, r, cfg)
   if Num(main.onlyWhen, 0) <= 0 then Add(A.Anim.Play(r, "main", main.preset, 1 / math.max(0.05, Num(main.speed, 1)), main)) end
 end
 
--- The game starts this when the buff comes: the text stays its seconds and goes.
 local function Leave(button, fs, seconds)
   local g = fs:CreateAnimationGroup()
   local stay, go = g:CreateAnimation("Alpha"), g:CreateAnimation("Alpha")
@@ -254,7 +251,6 @@ local function Build(p, button, cfg, i, name, icon, timeless, total)
     elseif plan.live == "time" then TimeText(button, fs, plan, d.texts[n])
     end
   end
-  -- Shown all the time: the real one below already glows and moves.
   local under = cfg.triggers[i].when == "always"
   if not under then Animate(button, r, cfg) end
   if (d.glow or {}).shown and not under then
@@ -294,7 +290,6 @@ local function SameIds(a, b)
   return true
 end
 
--- have: the one in use, given back when it still fits.
 local function Take(a, i, mem, cfg, have)
   local name, icon, total = mem.name, mem.icon, mem.total
   local ids, _, _, timeless = Container.Ids(cfg.triggers[i])
@@ -319,7 +314,6 @@ local function Take(a, i, mem, cfg, have)
   return p
 end
 
--- The state of a hidden trigger that the game draws, or nil.
 function Container.State(a, i, mem)
   if a.mode ~= "live" or a.cloning or not a.region then return nil end
   local t = a.cfg.triggers[i]
@@ -379,7 +373,6 @@ function Container.Fit(a)
   a.pair.holder:SetAlpha(a.region.alpha or 1)
 end
 
--- What the editor says under a buff or debuff, or nil when it always works.
 function Container.Note(cfg, i, snippet)
   if not T.CanHide() then return nil end
   local t = cfg.triggers[i]

@@ -8,7 +8,6 @@ local Pool = LP.Aura.Pool
 local Play = LP.Aura.Anim.Play
 local Container = LP.Aura.Container
 
--- While you edit, a sample takes the place of the real one.
 function Aura:OnScreen() return not self.homeless and not LP.Aura.hushed[self.owner] end
 
 -- A text that goes away before the icon does. After a reload it was already there, so then it stays away.

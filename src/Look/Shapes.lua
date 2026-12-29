@@ -12,7 +12,6 @@ function Shape:SetShown(v) for _, t in ipairs(self) do t:SetShown(v) end end
 function Shape:Show() self:SetShown(true) end
 function Shape:Hide() self:SetShown(false) end
 
--- A straight corner instead of a round one.
 function Shape:Square(corner, on) self[corner]:SetTexture(on and WHITE or CORNER) end
 
 function K.Round(frame, r, color, inset, layer, sub)
@@ -197,7 +196,6 @@ function K.LineIcon(parent, name, size, color, layer)
   return t
 end
 
--- The logo in the colour of the theme.
 function K.Logo(parent)
   local f = CreateFrame("Frame", nil, parent)
   f:SetSize(18, 18)

@@ -85,7 +85,6 @@ end
 local LEFT, UP, RIGHT, DOWN = "\226\134\144", "\226\134\145", "\226\134\146", "\226\134\147"
 local UP_DOWN, SIDES, ARROWS = UP .. " " .. DOWN, LEFT .. " " .. RIGHT, table.concat({ LEFT, UP, DOWN, RIGHT }, " ")
 
--- Two columns.
 W.KEYS = {
   {
     { head = "Window" },

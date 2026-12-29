@@ -90,7 +90,6 @@ end, function(el, p, frame) LP.List.DrawThumb(frame, el:Get(p[1])) end)
 UI.Define("Stage", function(parent, p) return W.Stage(parent, p.h) end,
   function(el, p, frame) W.DrawRule(frame.host, el:Get(p[1])) end)
 
--- A dot as high as a line of text. color.
 UI.Define("Dot", function(parent, _, el)
   el.natural = true
   local frame = CreateFrame("Frame", nil, parent)
@@ -137,7 +136,6 @@ end, function(el, p, frame)
   UI.PlaceRow(el, p)
 end, UI.FitRow)
 
--- Under each other.
 UI.Define("Col", function(parent, _, el)
   el.frame = CreateFrame("Frame", nil, parent)
   el:MountKids()
@@ -225,7 +223,6 @@ end)
 -- [1] = one spec of a form, without the label.
 UI.Define("Field", function(parent, p) return F.Control(parent, p[1]) end)
 
--- For a tip: the whole text of the row, when it does not fit.
 function UI.Full(_, _, frame)
   for _, text in ipairs({ frame:GetRegions() }) do
     if text.IsTruncated and text:IsTruncated() then return text:GetText() end

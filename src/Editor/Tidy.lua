@@ -10,7 +10,6 @@ local function StringEnd(s, i, quote)
   return nil, i > #s + 1
 end
 
--- Gives the code without strings and comments, plus what is still open at the end: a long bracket or a quote.
 local function CodeOf(s, i)
   local out, n = {}, #s
   i = i or 1

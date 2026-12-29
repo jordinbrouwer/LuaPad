@@ -56,7 +56,6 @@ local function MayBeHidden(t)
   return false
 end
 
--- Only known while the game hides the others.
 function T.AlwaysReadable(t) return T.AurasHidden() and not MayBeHidden(t) end
 
 local function CanLookup(t, names)

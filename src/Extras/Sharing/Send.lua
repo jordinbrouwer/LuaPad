@@ -73,7 +73,6 @@ LuaPad.Extensions.Add("LuaPad_Sharing", function()
     local function Sent()
       left = left - 1
       if left > 0 then return end
-      -- They went offline: nothing more comes.
       C_Timer.After(ARRIVED_WAIT, function() if Transfer.transfers[tid] == t then Transfer.transfers[tid] = nil end end)
     end
     local opts = { key = tid, onFail = Failed, onSent = Sent }

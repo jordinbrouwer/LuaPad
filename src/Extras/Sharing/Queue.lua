@@ -26,7 +26,6 @@ LuaPad.Extensions.Add("LuaPad_Sharing", function()
   local tokens, lastRefill = BURST, GetTime()
   local turn, served = 0, {}
 
-  -- Everyone gets a turn, so a big snippet doesn't hold up the small ones. Answers (no key) go first.
   local function NextUp()
     local best, bestTurn
     for i, item in ipairs(Transfer.queue) do
@@ -77,7 +76,6 @@ LuaPad.Extensions.Add("LuaPad_Sharing", function()
     if not ticker then ticker = C_Timer.NewTicker(SEND_INTERVAL, Pump) end
   end
 
-  -- Right away, or first in line when the game wants us to wait. False: it can't be sent.
   function Transfer.SendNow(text, target, channel, bnet)
     if #Transfer.queue == 0 then
       local sent, retry = Transfer.Send(text, target, channel, bnet)

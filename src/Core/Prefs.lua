@@ -38,7 +38,6 @@ end
 
 local DOES = { toggle = "Open or close LuaPad", search = "Search everything", new = "New snippet", settings = "Settings", problems = "Problems",
   switch = "Switch a snippet or group", events = "Events", reload = "Reload the game", hide = "Hide this button", none = "Nothing" }
--- What a click on the minimap button does. The code of it is in Extras/Minimap.lua.
 local function Click(key, keys, does)
   return { key = key, ext = "LuaPad_Minimap", group = "Interface", label = "Minimap: " .. keys:lower(), keys = keys, default = does, width = 190,
     values = { "toggle", "search", "new", "settings", "problems", "switch", "events", "reload", "hide", "none" }, format = function(v) return DOES[v] end }

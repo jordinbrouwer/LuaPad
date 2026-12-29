@@ -25,14 +25,12 @@ function W.DrawRule(host, cfg)
   pcall(LP.Aura.Preview, host, B.ApplyOptions and B.ApplyOptions(cfg) or cfg, "active")
 end
 
--- The title makes room for the arrow, and takes that room back when there is no arrow.
 function W.BackButton(parent, go, title)
   go = go or function() W.OpenSelected() end
   local b = K.IconButton(parent, "chevl", "", go, "Back", "Esc", "ink")
   b.icon:SetSize(20, 20)
   K.OnEscape(b, function() go() end)
   b.forceIcon = true b:Arrange()
-  -- The arrow itself is thinner than its button: this puts it right above what is under the title.
   b:SetPoint("LEFT", parent, "TOPLEFT", -9, -12)
   function b:Put(on)
     self:SetShown(on)
@@ -42,8 +40,6 @@ function W.BackButton(parent, go, title)
   return b
 end
 
--- Covers the head while you type a new name.
--- Open({ made, cancel }) asks for the name of something new.
 function W.RenameBar(head, get, set)
   local bar = CreateFrame("Frame", nil, head)
   bar:SetPoint("TOPLEFT", -8, 0) bar:SetPoint("BOTTOMRIGHT")

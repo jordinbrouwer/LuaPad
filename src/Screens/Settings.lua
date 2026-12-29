@@ -119,7 +119,6 @@ local function Go(page)
   search.edit:SetText("")
 end
 
--- nav: with a line between the parts, for the list on the left.
 local function Pages(nav)
   local out = {}
   for _, name in ipairs(LP.Prefs.CATEGORIES) do out[#out + 1] = { value = name, label = name } end
@@ -157,7 +156,6 @@ local function Found(def, q)
   return ((def.label or "") .. "\n" .. (def.note or "")):lower():find(q, 1, true) ~= nil
 end
 
--- The settings of this page, or everything you searched for.
 local function Form()
   local q, defs, specs, byKey = Query(), {}, {}, {}
   for _, list in ipairs({ Switches(), LP.Prefs.LIST }) do
@@ -170,7 +168,6 @@ local function Form()
     for i = 2, #sec do
       local def = byKey[sec[i]]
       if def then
-        -- A part's switch is the head of its own section.
         local lead = i == 2 and def.switch ~= nil
         if not specs[head] and not lead then specs[head] = { kind = "note", head = true, text = sec[1] } end
         local s = Spec(def)
@@ -195,7 +192,6 @@ end
 local function IsLine(page) return page.line end
 local function IsPage(page) return not page.line end
 local LINE_H, navH = 13, K.ITEM_H
--- A little lower when the window is too small for all of them.
 local function Nav()
   local list, n, lines = Pages(true), 0, 0
   for _, page in ipairs(list) do if page.line then lines = lines + 1 else n = n + 1 end end

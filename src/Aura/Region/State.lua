@@ -84,7 +84,7 @@ end
 -- shortcut: one gate, from the info trigger only; several secret triggers would need nested frames.
 function Region.Gate(r, state)
   local a = r.alpha or 1
-  if state.game and not state.under then -- drawn in a frame of its own on top
+  if state.game and not state.under then
     r:SetAlpha(0)
     r.gated = true
   elseif state.gated and r.SetAlphaFromBoolean then

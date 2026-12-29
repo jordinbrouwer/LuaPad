@@ -62,7 +62,6 @@ local function LayoutBar(r, d, ov, w, h)
   r.bar:Show()
 end
 
--- r.since: when it appeared, so a text can go away before the icon does.
 local function Over(r, el)
   local seconds = Num(el.seconds, 0)
   return seconds > 0 and r.since ~= nil and GetTime() >= r.since + seconds
@@ -258,7 +257,6 @@ local function Corner(point)
   return point:find("LEFT") and -1 or point:find("RIGHT") and 1 or 0, point:find("TOP") and 1 or point:find("BOTTOM") and -1 or 0
 end
 
--- The middle and the size of a text, from the middle of the icon.
 function Region.TextBox(r, i)
   local el, fs = r.cfg and r.cfg.display and (r.cfg.display.texts or {})[i], r.texts and r.texts[i]
   if not (el and fs and fs.raw and fs:IsShown()) then return nil end
@@ -270,7 +268,6 @@ function Region.TextBox(r, i)
   return rx * r:GetWidth() / 2 + Num(el.x, 0) - px * w / 2, ry * r:GetHeight() / 2 + Num(el.y, 0) - py * h / 2, w, h
 end
 
--- Where the middle of a text of this size would be on a spot, and the point of the icon it sits on.
 function Region.SpotAt(r, spot, w, h)
   local px, py = Corner(spot.point)
   local rx, ry = Corner(spot.rel)
@@ -278,7 +275,6 @@ function Region.SpotAt(r, spot, w, h)
   return x + spot.x - px * w / 2, y + spot.y - py * h / 2, x, y
 end
 
--- inner: without the texts that have a line of their own.
 function Region.Bounds(r, inner)
   local W, H = Num(r:GetWidth(), 0) / 2, Num(r:GetHeight(), 0) / 2
   local left, right, top, bottom = -W, W, H, -H

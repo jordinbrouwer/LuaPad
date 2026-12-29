@@ -382,7 +382,6 @@ end
 
 local COL_MIN, COL_GAP, COL_ONE, COL_FROM = 320, 28, 420, 6
 
--- Tables side by side, as many as fit: the name on the left, the control on the right. The list fills the left one first.
 local function LayoutColumns(form, width)
   local rows = {}
   for _, row in ipairs(form.rows) do

@@ -44,13 +44,11 @@ function W.OpenSelected()
   if App.Current() then LP.SelectSnippet(LuaPadDB.selected) else W.Home() end
 end
 
--- Saves and goes back to the list. Stays open when it can't be saved yet.
 function App.Done(s)
   if App.IsDirty(s) and not App.Save(s) then return end
   App.Close()
 end
 
--- Goes back to the list and keeps what you changed, the same as opening another snippet.
 function App.Close()
   LeaveField()
   LP.RuleState.open, LP.RuleState.opt, LuaPadDB.ruleView = nil, nil, nil

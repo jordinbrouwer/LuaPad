@@ -16,7 +16,6 @@ local function Problem(s)
   return title, short, color
 end
 
--- How many, and red when one of them is a real error. live: only what is on and not being made right now.
 function W.ProblemCount(live)
   local n, color = 0, C.amber
   for _, s in ipairs(LuaPadDB.snippets) do
@@ -48,7 +47,6 @@ local function Summary()
 end
 local function Color(item) return item.color end
 
--- A page of the settings.
 function W.ProblemsPage(show)
   return UI.Col { show = show, pad = 6,
     UI.Text { Summary, h = 24, color = function() return #list == 0 and C.lime or C.dim end },

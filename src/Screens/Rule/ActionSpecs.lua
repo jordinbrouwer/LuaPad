@@ -48,7 +48,6 @@ function Parts.ActionLine(a, phase, bare)
   return what .. " " .. (PHASE_WORD[phase] or "")
 end
 
--- A text that shows together with the icon has a line of its own under Show.
 function Parts.ActionTypes(phase, now)
   local out = {}
   for _, it in ipairs(B.ACTIONS) do

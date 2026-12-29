@@ -38,7 +38,6 @@ LuaPad.Extensions.Add("LuaPad_Sharing", function()
     local who, what = Transfer.Short(sender) or sender, Transfer.Name(name)
     local entry = { from = sender, name = name, started = GetTime(), again = function() Ask(sender, name) end }
     Transfer.incoming[tid] = entry
-    -- every way that may work: a whisper does not reach every realm
     local asked = Transfer.SendNow("R:" .. tid .. ":" .. name, sender)
     local bnet = Transfer.BNetAccount(sender)
     asked = bnet and Transfer.SendNow("R:" .. tid .. ":" .. name, nil, nil, bnet) or asked

@@ -14,7 +14,6 @@ function Aura.Truthy(v)
   return v == true or v == 1 or v == "true" or v == "yes"
 end
 
--- A trigger the game hides now, whether the game draws it or not.
 function Aura:Blind()
   for _, st in pairs(self.states) do if st.blind then return true end end
   return false

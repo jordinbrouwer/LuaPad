@@ -2,7 +2,6 @@ local LP = LuaPad
 local K = LP.Look
 local C = LP.Look.C
 
--- Walks over every button and box with Tab. A green edge shows where you are, Enter clicks it.
 local Focus = {}
 K.Focus = Focus
 local ARC = "Interface\\AddOns\\LuaPad\\Media\\Round\\arc.tga"
@@ -11,7 +10,6 @@ local SAME_LINE, WIDE = 8, 150
 local modals = {}
 local ring, catcher, at, place, row
 
--- While f is open, Tab stays inside it.
 function Focus.Modal(f) modals[#modals + 1] = f end
 
 local function Root()
@@ -25,7 +23,6 @@ local function Stops(f)
   return f:GetObjectType() == "Button" and f:IsMouseEnabled() and (f.Nudge or f:GetScript("OnClick")) and (f:GetWidth() or 0) > 1
 end
 
--- A scroll page or a frame with tabGroup is one block: everything in it comes before what is next to it.
 local function Collect(f, out)
   for _, x in ipairs({ f:GetChildren() }) do
     if x:IsVisible() and x:GetTop() then
@@ -66,7 +63,6 @@ local function Leave(f)
   LP.Tooltip.Hide(f)
 end
 
--- to: where it goes next. A row stays lit while you are on a button in it, or that button would hide.
 function Focus.Clear(to)
   local f, inside = at, type(to) == "table" and to:GetParent() or nil
   at = nil
@@ -76,7 +72,6 @@ function Focus.Clear(to)
   if ring then ring:Hide() catcher:Hide() end
 end
 
--- The button with the green edge, or nil.
 function Focus.At() return at and at:IsVisible() and at or nil end
 
 local function Click()
@@ -90,7 +85,6 @@ end
 local function Keys(_, key)
   if IsControlKeyDown() then return false end
   local root = Root()
-  -- The mouse left the window: the keys are for the game again.
   if root and root == (LP.Screen and LP.Screen.frame) and not root:IsMouseOver() then Focus.Clear() return false end
   if key == "TAB" then return Focus.Step(IsShiftKeyDown() and -1 or 1) end
   if key == "ENTER" or key == "SPACE" then return Click() end
@@ -160,7 +154,6 @@ local function ScrollTo(f)
   if s.Update then s:Update() end
 end
 
--- by: 1 or -1.
 function Focus.Step(by)
   local root = Root()
   if not root then Focus.Clear() return false end
@@ -175,7 +168,6 @@ function Focus.Step(by)
   if #list == 0 then return false end
   local i
   for n, f in ipairs(list) do if f == cur then i = n end end
-  -- What had the edge is gone: go on from the same place.
   if not i then i = (at or from) and place and (by > 0 and place - 1 or place) or by > 0 and 0 or #list + 1 end
   place = (i + by - 1) % #list + 1
   local f = list[place]

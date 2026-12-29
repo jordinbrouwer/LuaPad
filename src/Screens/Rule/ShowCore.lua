@@ -30,7 +30,6 @@ local LOOKS = {
   },
 }
 
--- The texts that belong to the icon itself, and the ones with a line of their own.
 local function Inner(d)
   local inner, own = {}, {}
   for _, t in ipairs(d.texts or {}) do table.insert(t.own and own or inner, t) end
@@ -66,7 +65,6 @@ function Parts.CurrentLook()
   end
 end
 
--- The text of a bar stays next to the icon in it when the bar gets another size.
 function Parts.KeepBeside(cfg, change)
   local d = cfg.display
   local text = cfg.kind == "bar" and d.texts and d.texts[1]
@@ -138,7 +136,6 @@ function Parts.SetKind(v)
   F.changed()
 end
 
--- The first text of the icon itself with a time in it.
 local function TimeOf()
   if R.cfg.kind == "none" then return nil end
   for _, t in ipairs(Inner(Parts.D())) do if t.shown ~= false and LP.Aura.Region.ShowsTime(t.text) then return t end end

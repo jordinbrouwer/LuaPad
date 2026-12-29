@@ -21,7 +21,6 @@ local function Window()
   return W and W.list and W.frame:IsShown() and W.frame or nil
 end
 
--- How much of the bottom of the list a message takes.
 function LP.NoticeRoom() return card and card:IsShown() and card.docked and card:GetHeight() - PAD or 0 end
 
 local function Take(n)
@@ -174,7 +173,6 @@ local function Fill(n)
   f:SetHeight(y + 12)
 end
 
--- Shows the newest message: under the list, or at the top of the screen while LuaPad is closed.
 function LP.PlaceToasts()
   local n, was = queue[1], LP.NoticeRoom()
   if n then
@@ -189,7 +187,6 @@ function LP.PlaceToasts()
   if was ~= LP.NoticeRoom() and LP.Screen and LP.Screen.RefreshBar then LP.Screen.RefreshBar() end
 end
 
--- What you did in the window is old news once you close it. Errors stay.
 function LP.WindowClosed()
   for i = #queue, 1, -1 do if queue[i].inside and not queue[i].muteId and not queue[i].keep and queue[i].left then table.remove(queue, i) end end
   LP.PlaceToasts()

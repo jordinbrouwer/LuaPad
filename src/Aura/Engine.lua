@@ -79,7 +79,6 @@ function A.Reload()
   end
 end
 
--- Plays a snippet once with made-up values. Gives the seconds it takes.
 function A.Test(cfg, owner)
   A.Stop(owner)
   local a = Aura.New(owner, cfg, nil, "test")
@@ -111,7 +110,6 @@ function A.TestAction(cfg, a)
   C_Timer.After(3, function() t:Destroy() end)
 end
 
--- The words of an action as they read with made-up values, for the preview.
 function A.SampleText(cfg, text)
   text = tostring(text or "")
   if not text:find("%", 1, true) then return text end
@@ -210,7 +208,6 @@ local function PlaceSample(cfg, alpha, change)
   return a, unit
 end
 
--- The real one leaves the screen while you see its sample.
 function A.Hush(id, on)
   if (A.hushed[id] or false) == on then return end
   A.hushed[id] = on or nil
@@ -222,7 +219,6 @@ function A.Hush(id, on)
   end
 end
 
--- Puts a snippet on its place on the screen with made-up values. change: the one of its changes to show.
 function A.ShowSample(id, cfg, alpha, change)
   if samples[id] then samples[id]:Destroy() end
   samples[id], units[id] = nil, nil

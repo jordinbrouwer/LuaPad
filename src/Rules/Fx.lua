@@ -12,7 +12,6 @@ function Fx.RGB(color)
   return c and c.rgb or (type(color) == "table" and color) or { 1, 1, 1 }
 end
 
--- Where the text or timer of an action sits, from the middle of the screen.
 function Fx.Spot(a)
   if a.type == "timer" then return math.floor(tonumber(a.x) or 0), math.floor(tonumber(a.y) or B.TIMER_Y[a.pos] or B.TIMER_Y.center) end
   if a.pos == "custom" then return math.floor(tonumber(a.x) or 0), math.floor(tonumber(a.y) or TEXT_Y.top) end

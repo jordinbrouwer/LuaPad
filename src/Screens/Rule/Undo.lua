@@ -87,7 +87,6 @@ function R.Undo() Step(undo.back, undo.fwd) end
 function R.Redo() Step(undo.fwd, undo.back) end
 function R.UndoWords() return undo.s == R.s and undo.back[#undo.back] and undo.back[#undo.back].words or nil end
 
--- others: the other snippets that moved along, to put back with the same undo.
 function R.Commit(fromUndo, others)
   local s = R.s
   if not s or not R.cfg then return end

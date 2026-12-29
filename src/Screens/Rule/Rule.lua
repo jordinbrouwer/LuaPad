@@ -43,7 +43,6 @@ local function AddItems(label, key, rows)
   end
 end
 
--- "Show action 1: pick a sound." becomes "Pick a sound".
 local function Missing(problem)
   if not problem then return nil end
   local text = problem:gsub("^[^:]-%d+[^:]*: ", ""):gsub("%.$", "")
@@ -78,7 +77,6 @@ local function Texts()
   return rows
 end
 
--- A line with several things under it always has one of them open.
 local function OpenOne()
   local list = R.open == "change" and Changes or R.open == "also" and Actions or R.open == "text" and Texts
   if not list then return end
@@ -88,7 +86,6 @@ local function OpenOne()
   if not rows[1] then R.open = nil end
 end
 
--- Scrolls to the options you just opened, with the line above them.
 local function ShowBox()
   local key = R.open and table.concat({ R.s.id, R.open, tostring(R.openPhase), tostring(R.openItem) }, ":") or nil
   if key == ui.boxOf then return end
@@ -198,7 +195,6 @@ function R.Options(key, part)
   ui.optSearch:Refresh()
   W.current.Layout()
 end
--- Going to something else keeps what you changed, as Done does. What isn't finished stays unsaved.
 local function Leave()
   local s = R.s
   if not s then return end

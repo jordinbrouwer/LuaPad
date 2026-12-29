@@ -121,7 +121,6 @@ function K.AddBar(s, range, inner)
   bar:Hide()
 end
 
--- The box for everything that can get longer or wider than its place. Put things in content and tell Fit how big they are together.
 function K.Scroll(parent)
   local s = CreateFrame("ScrollFrame", nil, parent)
   local c = CreateFrame("Frame", nil, s)
@@ -135,7 +134,6 @@ function K.Scroll(parent)
   K.Hair(side, C.panel, "BACKGROUND"):SetAllPoints()
   side:Hide()
   s.side = side
-  -- the bar at the bottom lies over the last line, so that line can go up a bit further
   local function Down() return (c:GetHeight() or 1) - (s:GetHeight() or 1) + (side:IsShown() and K.BAR or 0) end
   local function Across() return math.max(0, need - (s:GetWidth() or 0)) end
   K.AddBar(s, Down)
@@ -163,7 +161,6 @@ function K.Scroll(parent)
     c:SetWidth(math.max(self:GetWidth() or 1, need, 1))
     self:Update()
   end
-  -- what: the name of what is in it. Something else starts at the top left again. width: only when it can be wider than the box.
   function s:Fit(height, what, width)
     c:SetHeight(math.max(1, height))
     if what ~= last then last = what self:SetVerticalScroll(0) self:SetHorizontalScroll(0) end
@@ -174,8 +171,6 @@ function K.Scroll(parent)
   return s
 end
 
--- A scroll box for long lists of the same rows: only the rows you see are made.
--- fill(row, i) puts item i in a row, and gives back how wide that is when it can be wider than the box.
 function K.Rows(parent, rowH, make, fill)
   local s, rows, count, widest, last = K.Scroll(parent), {}, 0, 0, nil
   s.rows = rows

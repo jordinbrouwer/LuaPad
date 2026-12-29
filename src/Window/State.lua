@@ -11,5 +11,4 @@ function W.Mode()
   return s.alone and "wide" or s.mode and s.mode() or "tall"
 end
 
--- A page that has the window to itself, without the list.
 function W.Alone() return W.current ~= nil and W.current.alone == true end

@@ -32,7 +32,6 @@ local function FitGutter()
   CE.findBar:SetPoint("TOPLEFT", CE.area, "TOPLEFT", w, -CE.TOP)
 end
 
--- The bar at the bottom has its own strip, so it never lies over the code.
 local function PlaceLane()
   local lane = hbar:IsShown() and (LP.Look.BAR + 1) or 1
   if lane ~= CE.bottomLane then

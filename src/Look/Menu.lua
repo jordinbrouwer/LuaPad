@@ -106,7 +106,6 @@ FillMenu = function(m, items, width, maxH)
       b.check:SetPoint("TOPRIGHT", -10, -8)
       b.right = K.Text(b, "", "body", C.lime)
       b.right:SetPoint("TOPRIGHT", -10, -8)
-      -- Only on the row under the mouse: takes that one row away, the menu stays open.
       b.x = CreateFrame("Button", nil, b)
       b.x:SetSize(20, 20)
       b.x:SetPoint("TOPRIGHT", -4, -4)

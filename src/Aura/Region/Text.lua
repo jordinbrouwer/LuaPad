@@ -4,7 +4,6 @@ local Secret = LP.Util.Secret
 local Num = LP.Util.Num
 local Region = LP.Aura.Region
 
--- How many decimals a text shows, and under how many seconds. 0 seconds is the whole time.
 local function Decimals(el)
   el = el or {}
   local n = Region.Clamp(math.floor(Num(el.decimals, 1)), 0, 2)
@@ -32,7 +31,6 @@ local function Formatter(rules)
   return ok and f or nil
 end
 
--- The same words as FormatTime, for a time only the game may read.
 local timeFormats = {}
 function Region.TimeFormatter(el)
   local n, under = Decimals(el)
@@ -52,7 +50,6 @@ function Region.TimeFormatter(el)
   return timeFormats[key] or nil
 end
 
--- Stacks with the words around them; like %stacks, no number at 0.
 function Region.StacksFormatter(before, after)
   before, after = before:gsub("%%", "%%%%"), after:gsub("%%", "%%%%")
   return Formatter(function(round)
@@ -103,7 +100,6 @@ local function ExpandSecret(text, secret, info, el)
   return out .. text:sub(pos)
 end
 
--- el: the text it is for, which says how the time looks.
 function Region.Expand(text, info, el)
   text = tostring(text or "")
   if not text:find("%", 1, true) then return text end
@@ -149,7 +145,6 @@ end
 
 function Region.ShowsTime(text) return TextTicks(text) or type(text) == "string" and text:find("%duration", 1, true) ~= nil end
 
--- Two decimals need a new text more often.
 function Region.Fast(cfg)
   if cfg.kind == "bar" or cfg.kind == "progress" then return true end
   for _, t in ipairs(cfg.display and cfg.display.texts or {}) do

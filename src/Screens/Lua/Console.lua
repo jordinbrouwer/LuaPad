@@ -27,7 +27,6 @@ function L.ConsoleHas(err)
   return false
 end
 
--- The link to the line of the error, under the last thing in the console.
 function L.ConsoleGo(line)
   L.console.go:SetShown(line ~= nil)
   if line then L.console.go:SetText("Go to line " .. line) end
@@ -120,7 +119,6 @@ function L.BuildConsole(frame)
   L.console.copyBox:Hide()
   L.console:Hide()
   if LP.Console then
-    -- one time for all lines of the same moment
     LP.Console.OnAdd = function(id)
       if waiting or not (L.snippet and id == L.snippet.id and L.console:IsVisible()) then return end
       waiting = true

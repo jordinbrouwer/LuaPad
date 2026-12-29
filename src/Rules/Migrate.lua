@@ -170,7 +170,7 @@ function B.EnsureCfg(snippet)
   end
   if not Find(B.KINDS, cfg.kind) then cfg.kind = "icon" end
   B.FillMissing(cfg, B.DefaultCfg(cfg.kind))
-  cfg.load.bossMod = nil -- no longer a choice
+  cfg.load.bossMod = nil
   if #cfg.triggers == 0 then cfg.triggers[1] = B.NewTrigger("aura") end
   for i, t in ipairs(cfg.triggers) do
     local def = type(t) == "table" and Find(B.TRIGGER_TYPES, t.type)

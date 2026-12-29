@@ -156,7 +156,6 @@ local OWN_TEST = { sound = true, glowext = true, unglow = true, anim = true }
 
 local function Lasts(a) return a.type == "glowext" or a.type == "anim" or a.type == "sound" and Num(a.every, 0) > 0 end
 
--- lasting: only what goes on while it shows, as a glow; the rest was already done.
 function Aura:RunActions(list, info, scope, lasting)
   if self.mode ~= "live" and self.mode ~= "test" then return end
   for _, a in ipairs(type(list) == "table" and list or {}) do

@@ -167,7 +167,6 @@ function CDM.Fallback(t)
   return CDM.State(first, when, true)
 end
 
--- The spell numbers the Cooldown Manager knows with this name (in small letters).
 local linked, linkedAt = nil, 0
 function CDM.Linked(low)
   if linked and GetTime() - linkedAt < 60 then return linked[low] or {} end

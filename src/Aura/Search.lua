@@ -84,7 +84,6 @@ local function RememberAll()
   pcall(Auras, function(name, icon, id, where, auraType) Remember(name, icon, id, where == "on you now" and "player" or "target", auraType) end)
 end
 
--- The buffs and debuffs you and your target got last, also the ones that are gone again.
 function A.Recent()
   RememberAll()
   return recent

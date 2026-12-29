@@ -12,7 +12,6 @@ LuaPad.Extensions.Add("LuaPad_Sharing", function()
 
   function Transfer.Name(name) return (tostring(name):gsub("[|\n]", ""):sub(1, 60)) end
 
-  -- How often this person did this in the last 15 seconds, this time included.
   function Transfer.Count(list, who)
     local now, recent = GetTime(), {}
     for _, at in ipairs(list[who] or {}) do if now - at < 15 then recent[#recent + 1] = at end end
@@ -21,7 +20,6 @@ LuaPad.Extensions.Add("LuaPad_Sharing", function()
     return #recent
   end
 
-  -- Packed text is about a third of the size. Only for someone whose LuaPad can open it.
   local PACKED_MAX = 64 * 1024
   Transfer.canUnpack = C_EncodingUtil and C_EncodingUtil.CompressString and C_EncodingUtil.DecompressString and true or false
 
@@ -46,7 +44,6 @@ LuaPad.Extensions.Add("LuaPad_Sharing", function()
     return ok and payload or ""
   end
 
-  -- One card for one snippet and one person: it goes from busy to done or failed. again: what the button to try again does.
   function Transfer.Card(who, name, title, msg, kind, progress, again)
     local busy = kind == "busy"
     LP.ShowNotice({ key = "share:" .. tostring(who) .. ":" .. tostring(name):lower(), title = title, msg = msg, kind = kind, icon = kind ~= "fail" and "share" or nil,
@@ -54,7 +51,6 @@ LuaPad.Extensions.Add("LuaPad_Sharing", function()
       word = again and "Try again" or nil, onClick = again })
   end
 
-  -- Somebody gives you something: you choose what happens, nothing opens by itself.
   function Transfer.Offer(from, name, payload)
     local who, B = Transfer.Short(from) or from, LP.Builder
     local data = LP.Share.Parse(payload)

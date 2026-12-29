@@ -102,7 +102,6 @@ function W.RefreshBar()
   end
 end
 
--- Sits where the buttons at the bottom are, as long as snippets are selected.
 function List.BuildBar(parent)
   local bar = CreateFrame("Frame", nil, parent)
   List.bar = bar

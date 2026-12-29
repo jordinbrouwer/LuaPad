@@ -30,7 +30,6 @@ function L.RefreshStatus()
   if not (err or (st and st.err)) then line = nil end
   errLineNow = line
   errTextNow = (err or (st and st.err)) and text or nil
-  -- With the console open the error is already there.
   local told = L.console:IsShown() and errTextNow ~= nil and L.ConsoleHas(tostring(err or st.err))
   L.ConsoleGo(told and not L.IsRule() and line or nil)
   if told then text = "" end

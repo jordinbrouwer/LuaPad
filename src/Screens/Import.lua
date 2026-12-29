@@ -5,7 +5,6 @@ local W = LP.Screen
 local UI = LP.UI
 local box
 local mode, title, back, shared, shownText = "import", "Import", nil, nil, ""
--- What the page says about the text in the box: text, color, ok (you can import it) and cfg (a rule to show).
 local says = {}
 LP.SharePopup = LP.SharePopup or {}
 
@@ -25,7 +24,6 @@ function LP.SharePopup.Add(payload)
     keep = true, word = "Open it", onClick = function() LP.OpenSnippet(s.id) end })
 end
 
--- What is in it, in words you can read.
 local function Readable(data)
   local out = {}
   for _, one in ipairs(data.list or { data }) do

@@ -63,7 +63,6 @@ function R.RefreshHead()
   ui.head.name:SetWidth(math.min(full, room))
 end
 
--- The room for the line at the bottom, that says what the snippet does right now.
 function R.Bottom() return (ui.now:GetText() or "") ~= "" and 24 or 0 end
 
 function R.UpdateNow()

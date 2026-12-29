@@ -13,7 +13,6 @@ local function Flush()
   end
 end
 
--- The rest waits for the next frame, so the code that failed is not held up.
 local function Catch(raw)
   if raw == nil or issecretvalue and issecretvalue(raw) or #queue >= MAX then return end
   raw = tostring(raw)

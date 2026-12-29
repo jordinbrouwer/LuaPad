@@ -1,7 +1,6 @@
 local LP = LuaPad
 local B = LP.Builder
 
--- A text next to the icon, with a line of its own. It is one of display.texts, marked with own.
 local GAP = 6
 B.TEXT_SPOTS = {
   { value = "RIGHT", label = "Right", word = "right of", point = "LEFT", rel = "RIGHT", x = GAP, y = 0 },
@@ -45,7 +44,6 @@ function B.AddOwnText(cfg, text)
   return el, #d.texts
 end
 
--- Loose texts are kept as a distance from the icon, so they get the opposite of its move.
 function B.ShiftLoose(d, dx, dy)
   local s = tonumber(d.scale) or 1
   for _, t in ipairs(d.texts or {}) do
@@ -68,7 +66,6 @@ end
 
 local function Side(point, low, high) return point:find(low) and -1 or point:find(high) and 1 or 0 end
 
--- Whether a text of the icon itself is drawn outside it. size: how big the text is that way, when that is known.
 local function Outside(own, rel, offset, half, size)
   local edge = rel * half + offset
   if own == 0 then return false end
@@ -76,7 +73,6 @@ local function Outside(own, rel, offset, half, size)
   return size ~= nil and (edge - own * size) * own >= half
 end
 
--- In the icon belongs to the icon, next to it gets a line of its own. It stays on the same place.
 function B.OwnBeside(cfg)
   if cfg.kind == "none" or cfg.kind == "bar" or cfg.kind == "text" then return false end
   local d, found = cfg.display, false
@@ -95,7 +91,6 @@ local function OnScreen(d)
   return (d.point or "CENTER") == "CENTER" and (d.anchorPoint or "CENTER") == "CENTER" and (d.anchorTo or "screen") == "screen"
 end
 
--- Only when it looks the same after: the text now goes away together with the icon.
 local function CanMove(cfg, a)
   if a.type ~= "text" or strtrim(tostring(a.text or "")) == "" then return false end
   for _, word in ipairs({ "%player", "%target", "%unit" }) do if a.text:find(word, 1, true) then return false end end
@@ -106,7 +101,6 @@ local function CanMove(cfg, a)
   return true
 end
 
--- A text that shows when the snippet does can be a text of the snippet itself.
 function B.CanBeOwnText(cfg, a) return cfg.kind ~= "none" and OnScreen(cfg.display) and CanMove(cfg, a) end
 
 function B.MoveTexts(cfg, group)

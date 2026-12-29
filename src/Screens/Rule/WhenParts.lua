@@ -179,7 +179,6 @@ local function HiddenNote(i, def)
   return text and { kind = "note", text = text } or nil
 end
 
--- What happens in combat. The text follows the other settings, so it is asked again and again.
 local function CombatNote(i, def)
   if not (def and def.value == "aura") then return nil end
   local function Text()

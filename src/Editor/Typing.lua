@@ -163,7 +163,7 @@ function CE.BuildEditBox()
   CE.edit:SetScript("OnKeyDown", function(_, key)
     local act = CE.KeyAction(key)
     if act then act()
-    elseif LP.Screen and LP.Screen.CtrlKey then -- the edit box keeps the keys: Ctrl K, L, / and Tab are the window's
+    elseif LP.Screen and LP.Screen.CtrlKey then
       LP.Screen.CtrlKey(key)
     end
   end)

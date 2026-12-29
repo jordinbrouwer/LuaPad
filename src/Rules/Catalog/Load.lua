@@ -58,7 +58,6 @@ function B.LOAD_RACES()
       list[#list + 1] = { value = r[1], label = names[r[1]] or r[2] }
     end
   end
-  -- Your own race always, also one this list doesn't know yet.
   if ownFile and not seen[ownFile] then list[#list + 1] = { value = ownFile, label = own or ownFile } end
   table.sort(list, function(a, b) return a.label < b.label end)
   if ownFile then races = list end

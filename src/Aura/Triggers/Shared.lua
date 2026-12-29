@@ -29,13 +29,11 @@ local function Compare(a, op, b)
 end
 T.Compare = Compare
 
--- The game hides buffs and debuffs in combat, boss fights, Mythic+ runs and PvP matches.
 function T.AurasHidden()
   local S = C_Secrets
   return S and S.ShouldAurasBeSecret and S.ShouldAurasBeSecret() and true or false
 end
 
--- The game's own duration, or nil when it gave something else.
 function T.Duration(d)
   local kind = not LP.Util.Secret(d) and type(d)
   return (kind == "table" or kind == "userdata") and d or nil

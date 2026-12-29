@@ -76,7 +76,6 @@ local function Suggest(text)
   return out
 end
 
--- What the typed name stands for: something you clicked, something the game knows, or only the name.
 local function Resolve(text)
   if state.pick and state.pick.name == text then return state.pick end
   local kind = Goal().search
@@ -185,7 +184,6 @@ local STARTS = {
   { "share", "Import", function() W.Show("import") end, "From someone else" },
 }
 
--- The same choices as a menu, for a right click on the empty part of the list.
 function W.NewItems()
   local items = {}
   for i, s in ipairs(STARTS) do

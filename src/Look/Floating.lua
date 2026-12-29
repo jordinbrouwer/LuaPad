@@ -53,7 +53,6 @@ watch:SetScript("OnEvent", function(_, event)
 end)
 
 -- In combat keys can't be kept from the game: then f does not listen.
--- keys(f, key) may handle more keys: it returns true for a key it used.
 function K.OnEscape(f, close, keys)
   if not f.EnableKeyboard then return end
   local function Listen(self)
@@ -72,8 +71,6 @@ function K.OnEscape(f, close, keys)
   if f:IsShown() then Listen(f) end
 end
 
--- Over the whole screen while you pick something: it takes the clicks, so the game does nothing with them, and lets hovering through.
--- Never there in combat, where you need your clicks.
 function K.ClickShield()
   local f = CreateFrame("Frame", nil, UIParent)
   f:Hide()
@@ -96,7 +93,6 @@ function K.CloseOutside(f, alsoInside)
   end)
 end
 
--- Next to the mouse while you drag more than one thing. Nil takes it away.
 local chip
 function K.DragChip(text)
   if not text then if chip then chip:Hide() end return end
@@ -131,7 +127,6 @@ function K.KeyName(key)
   return table.concat(out, " + ")
 end
 
--- A picture of a key.
 function K.KeyCap(parent, text)
   local key = CreateFrame("Frame", nil, parent)
   key.plate = K.Plate(key, 5, C.itemOn, C.line)
@@ -141,7 +136,6 @@ function K.KeyCap(parent, text)
   return key
 end
 
--- Keys next to each other. A part that starts with a small letter is a word, the rest is a key.
 function K.KeyCaps(parent, text)
   local caps, x = CreateFrame("Frame", nil, parent), 0
   for part in text:gmatch("%S+") do
@@ -166,7 +160,6 @@ function K.KeyCaps(parent, text)
   return caps
 end
 
--- Click, then press a key. Escape stops, a right click sets no key.
 function K.KeyButton(parent, get, set)
   local b
   local function Stop()

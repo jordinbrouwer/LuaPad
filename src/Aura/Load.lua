@@ -66,7 +66,6 @@ local function AnyOf(list, test)
   return false
 end
 
--- zonesNot = true turns the list in zones around: everywhere but there.
 local function Fits(load, key, found)
   return (found and true or false) ~= (load[key .. "Not"] == true)
 end

@@ -101,7 +101,6 @@ function R.PlaceForm(key, specs, x, w, labelW, max)
   return h, form
 end
 
--- The buttons under the options of an open line.
 function R.Foot(x, w, more, test, gone)
   local f = ui.foot
   if not f then

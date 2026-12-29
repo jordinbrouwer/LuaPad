@@ -6,7 +6,6 @@ local W = LP.Screen
 local WIDTH = { low = 456, wide = 590, tall = 556 }
 local LEAST = { low = 410, wide = 410, tall = 450 }
 local MOST = { low = 720, wide = 720, tall = 960 }
--- The same on every page, so the window doesn't jump.
 local HEIGHT, LEAST_H = 420, 340
 
 local function Place()
@@ -23,7 +22,6 @@ end
 
 local fromLeft
 
--- The corner under the list stays where it was put: the window opens to the other side and up, and moves only when that doesn't fit.
 function W.PlaceWindow()
   local f = W.frame
   if not f or W.sizing then return end
@@ -35,7 +33,6 @@ function W.PlaceWindow()
   f:ClearAllPoints()
   local bottom = math.max(0, math.min(sh - h, at.bottom or 14))
   local slim = W.ListSaved() + W.EDGES
-  -- a page without the list keeps its side, so the window doesn't jump when you choose the other one there
   if not W.Alone() or fromLeft == nil then fromLeft = W.OpensRight() end
   if fromLeft then
     local left = at.left or sw - (at.right or 14) - slim
@@ -52,7 +49,6 @@ end
 function W.SaveSpot()
   local f, at = W.frame, Place()
   if not f:GetRight() then return end
-  -- only this side is kept: the other one follows from how wide the list is by then
   if fromLeft then at.left, at.right = f:GetLeft(), nil
   else at.right, at.left = ScreenSize(f) - f:GetRight(), nil end
   at.bottom = f:GetBottom()

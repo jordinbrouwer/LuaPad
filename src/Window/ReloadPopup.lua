@@ -46,7 +46,6 @@ local function Cover(b)
   b:Paint(true)
 end
 
--- when: for a button that only reloads sometimes.
 function LP.ReloadButton(b, when)
   b:HookScript("OnEnter", function() if not when or when() then Cover(b) end end)
   return b

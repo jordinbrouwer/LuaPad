@@ -30,7 +30,6 @@ local function Draw(el)
 end
 function UI.Refresh() if root and root.frame:IsVisible() then Draw(root) end end
 
--- What someone does changes something, so the page is drawn again after it.
 function El:Does(fn)
   return fn and function(frame, ...)
     fn(self.row.item, self.row.i, frame, ...)
@@ -75,10 +74,8 @@ local TOP = { from = { "TOPLEFT" }, to = { "TOPRIGHT" }, x = 1, y = 0 }
 local TALL = { from = { "TOPLEFT", "BOTTOMLEFT" }, to = { "TOPRIGHT", "BOTTOMRIGHT" }, x = 1, y = 0 }
 local COL = { from = { "TOPLEFT", "TOPRIGHT" }, to = { "BOTTOMLEFT", "BOTTOMRIGHT" }, x = 0, y = -1 }
 
--- The room between a component and the one before it.
 local function Gap(el, kid) return kid:Get(kid.p.gap) or el.p.space or 0 end
 
--- Puts one side of a component against the one before it, or against the edge of the box when there is none.
 local function Against(axis, el, side, box, other, room, down)
   local mine, dir = axis[side], side == "from" and 1 or -1
   local theirs = other and axis[side == "from" and "to" or "from"] or mine
@@ -88,7 +85,6 @@ local function Against(axis, el, side, box, other, room, down)
   end
 end
 
--- What comes before the one that grows starts at the front, what comes after it at the end.
 -- The one that grows is drawn last: it has its size only when the rest has its place.
 local function Place(el, axis)
   local box, p, on, grow = el.box or el.frame, el.p, {}, nil
@@ -118,7 +114,6 @@ function UI.FitCol(el, p, _, w)
   return h
 end
 
--- A row that hangs from its top gets as high as what is in it.
 function UI.FitRow(el, p, frame, w)
   if not p.top then return frame:GetHeight() end
   local room, tall, grow = w - (p.pad or 0) - (p.padEnd or 0), 0, nil

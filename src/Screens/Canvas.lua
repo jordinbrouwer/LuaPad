@@ -4,7 +4,6 @@ local B = LP.Builder
 local R = LP.RuleState
 local A = LP.Aura
 
--- Your snippets on the real screen, with made-up values, while the LuaPad window is open.
 local V = {}
 LP.Canvas = V
 
@@ -13,7 +12,6 @@ local PHASES = { "show", "hide", "init", "load", "unload" }
 local shown, floats, items = {}, {}, {}
 local playing
 
--- The texts and timers a snippet puts on the screen besides its own icon, bar or text.
 function V.Texts(cfg)
   local out = {}
   for _, phase in ipairs(PHASES) do
@@ -24,7 +22,6 @@ function V.Texts(cfg)
   return out
 end
 
--- Whether there is anything to see, and the text when it is only words.
 function V.Sees(s)
   local cfg = s and s.mode == "simple" and s.cfg
   if type(cfg) ~= "table" then return false end
@@ -42,7 +39,6 @@ local function Open() return W.currentName == "rule" and R.s or nil end
 
 function V.Editing() return (W.currentName == "rule" or W.currentName == "lua") and LP.App.Current() or nil end
 
--- The snippets you put next to the one you work on. Every time you open one it starts with only that one.
 local beside, besideOf = {}, nil
 function V.IsOn(s)
   local now = V.Editing()
@@ -130,7 +126,6 @@ local function Float(n, e, v)
   return f
 end
 
--- Which text or timer of the open snippet you work on. Nil is the snippet's own icon, bar or text.
 local function Chosen(s)
   local phase, i = R.open == "also" and R.openPhase, R.openItem
   if R.opt then phase, i = tostring(R.optPart):match("^also:(%a+):(%d+)$") i = tonumber(i) end
@@ -139,7 +134,6 @@ local function Chosen(s)
   return s.cfg.kind == "none" and texts[1] or nil
 end
 
--- Which text with a line of its own you work on.
 local function ChosenText()
   if R.opt then return R.opt == "text" and tonumber(tostring(R.optPart):match("^show:text:(%d+)$")) or nil end
   return R.open == "text" and R.openItem or nil
@@ -163,7 +157,6 @@ end
 
 local function Round(v, lo, hi) return math.max(lo, math.min(hi, math.floor(v + 0.5))) end
 
--- With options the sample works on a copy, so the new place and size go back to the snippet itself.
 local function Keep(e)
   local from, to = e.cfg.display, e.s.cfg.display
   if from == to then return end
@@ -253,7 +246,6 @@ local function TextTarget(e, i)
   t = { display = {} }
   e.own[i] = t
   local function El() return e.cfg.display.texts[i] end
-  -- The sample, how much bigger its units are, and its middle from the middle of the screen.
   local function Home()
     local r = A.SampleRegions(id)[1]
     local x, y
@@ -306,7 +298,6 @@ local function TextTarget(e, i)
   return t
 end
 
--- Lets go of the icon without moving on the screen.
 function V.LooseText(i)
   local e = R.s and shown[R.s.id]
   local r = e and A.SampleRegions(e.s.id)[1]
@@ -315,7 +306,6 @@ function V.LooseText(i)
   B.LooseText(R.cfg.display.texts[i], x or 0, y or 0)
 end
 
--- A frame around a text that is part of a sample, so you can point at it.
 local marks = {}
 local function Mark(n, fs)
   local f = marks[n] or CreateFrame("Frame", nil, UIParent)
@@ -326,8 +316,6 @@ local function Mark(n, fs)
   return f
 end
 
--- What moves together: by its key, the snippet it is of. The one with the handle is in it too.
--- Two or more snippets in here are picked in the list as well, and the other way around.
 local group = {}
 local function Key(s, v, own) return s.id .. ":" .. (own and "text" .. own or v and v.phase .. v.i or "main") end
 
@@ -356,7 +344,6 @@ local function CommitAll(list)
   if open then R.Commit(false, others) end
 end
 
--- Where something is on the screen: its middle and how far it reaches.
 local function Box(it, t)
   local k = 1
   if it.own then
@@ -373,7 +360,6 @@ local function Box(it, t)
 end
 
 local mainItem
--- Nil when only one thing is picked. Else what moves them all, and the area they take together; x and y are the new place of the one you drag.
 local function Together()
   if not (mainItem and group[Key(mainItem.s, mainItem.v, mainItem.own)]) then return nil end
   local mains, rest, es, seen, hosts, area = {}, {}, {}, {}, {}, nil
@@ -415,7 +401,6 @@ local function Clear()
   W.RefreshList()
 end
 
--- The list shows what you picked on the screen.
 local function ToList()
   local picked = LP.List.picked
   wipe(picked)
@@ -424,7 +409,6 @@ local function ToList()
   W.RefreshList()
 end
 
--- What you picked in the list moves together on the screen. here: the snippet of everything you can see now, by key.
 local function FromList(here)
   local picked, has, first = LP.List.picked, {}, nil
   local any, several = next(picked) ~= nil, false
@@ -462,7 +446,6 @@ end
 local function Several(s, v, own)
   if not (mainItem and group[Key(s, v, own)]) then return nil end
   local list = {}
-  -- A text goes with its snippet when that is picked too.
   local function add(it) if group[Key(it.s, it.v, it.own)] and not ((it.v or it.own) and group[Key(it.s)]) then list[#list + 1] = it end end
   add(mainItem)
   for _, it in ipairs(items) do add(it) end
@@ -476,7 +459,6 @@ local function PutBack(s, cfg)
   if not (s.enabled and LP.Incomplete(s)) then LP.App.Save(s, nil, true) end
 end
 
--- The icon, bar or text of a snippet itself takes the whole snippet along. The rest only takes itself away.
 local function Delete(list, name)
   local whole, trash, parts, changed = {}, {}, {}, {}
   for _, it in ipairs(list) do
@@ -539,7 +521,6 @@ local function Copy(s, v, own)
   R.Commit()
 end
 
--- What you can do with something on the screen: v is one of the texts and timers under "Also do", own a text next to the icon, picked is for all you picked.
 function V.Menu(anchor, s, v, own, picked)
   local list = picked and Several(s, v, own)
   local title = list and #list .. " selected" or Name(s, v, own)
@@ -665,7 +646,6 @@ end
 
 function V.Play(s) Play({ s }) end
 
--- What the button to try a snippet says. Nil when there is nothing to try.
 function V.PlayWord(s)
   if V.Sees(s) then return "Play" end
   local word

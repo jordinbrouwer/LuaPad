@@ -3,7 +3,6 @@ local K = LP.Look
 local W = LP.Screen
 local App = LP.App
 
--- The ways to give a snippet, or { group = name }, to someone in the game.
 local function ShareMenu(item)
   local T = LP.Transfer
   if not T then return nil end
@@ -59,7 +58,6 @@ function W.GroupMenu(anchor, name)
   K.Menu(anchor, items, 160)
 end
 
--- Asks for the name first. The snippets in the list go in once it is made; Cancel leaves everything as it was.
 function W.NewGroup(list)
   local g = LP.NewGroup()
   W.Show("group", g.name)

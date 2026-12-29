@@ -6,7 +6,6 @@ local function Shift(n, gone)
   return n > gone and n - 1 or n
 end
 
--- Paths look like "texts.2.color"; everything behind the removed one moves up a place.
 local function ShiftPath(path, prefix, gone)
   local n, rest = tostring(path):match("^" .. prefix:gsub("%.", "%%.") .. "%.(%d+)(%..*)$")
   if not n then return path end

@@ -16,7 +16,6 @@ end
 
 local function GroupOfRow(r) return r.group or (r.snippet and LP.Group(r.snippet.folder or "") and r.snippet.folder) or nil end
 
--- Everything that goes along when you drag s, in the order you see it.
 local function Block(s)
   if not List.picked[s] then return { s }, { [s] = true } end
   local out, has = {}, {}
@@ -71,7 +70,6 @@ function W.ListDragStop()
   if s and target and target.snippet ~= s then W.ListDrop(s, target, target.snippet and UpperHalf(target)) else W.RefreshList() end
 end
 
--- above: before the row you drop it on. The name of a group is the top of that group.
 function W.ListDrop(s, target, above)
   local list, has = Block(s)
   local folder, at, new = GroupOfRow(target), target.snippet, {}
