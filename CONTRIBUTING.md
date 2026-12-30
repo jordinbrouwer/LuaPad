@@ -11,8 +11,8 @@ Contributions are welcome.
 
 ## Guidelines
 
-- Write commits as [Conventional Commits](https://www.conventionalcommits.org/): `feat: ...`, `fix: ...`, `docs: ...`. Write the description for players, because it becomes the changelog line.
-- Don't change `CHANGELOG.md` or version numbers; that happens automatically when a release is made.
+- Write commits as [Conventional Commits](https://www.conventionalcommits.org/): `feat: ...`, `fix: ...`, `docs: ...`. Write the description for players, because it becomes the changelog line, also on the What's new page in the game.
+- Don't change `CHANGELOG.md`, `src/Changelog.lua` or version numbers; that happens automatically when a release is made.
 - Everything that ships with the addon lives in `src/`. Keep the `.toc` file list in load order.
 - To test in game, link `src/` into your AddOns folder as `LuaPad`.
 
@@ -51,7 +51,7 @@ The checks live in [wow-addon-ci](https://github.com/jordinbrouwer/wow-addon-ci)
 
 ## Releases (maintainers)
 
-A `feat`, `fix` or breaking commit in `src/` on `main` releases automatically: the pipeline writes the changelog, tags the version and publishes it to GitHub and CurseForge. **Actions > Pipeline > Run workflow** on `main` can force a `patch`, `minor` or `major` release.
+A `feat`, `fix` or breaking commit in `src/` on `main` releases automatically: the pipeline writes the changelog and `src/Changelog.lua` (what the game shows), tags the version and publishes it to GitHub and CurseForge. **Actions > Pipeline > Run workflow** on `main` can force a `patch`, `minor` or `major` release.
 
 Descriptions, website and images on GitHub and CurseForge can only be changed on their websites. The pipeline compares them with the code and, when they differ, shows a warning and a summary with what to paste.
 
