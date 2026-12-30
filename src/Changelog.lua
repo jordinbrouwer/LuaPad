@@ -1,5 +1,8 @@
 -- Written by the release pipeline from CHANGELOG.md.
 LuaPad.Changelog = {
+  { "2.3.0", "30 Dec 2026", {
+    { "New", "Show everything that changed since the version you had in What's new." },
+  } },
   { "2.2.0", "29 Dec 2026", {
     { "New", "Show which version you have at the bottom of the settings menu." },
     { "Fixed", "Always show the name of the icon under your mouse when you choose an icon." },
