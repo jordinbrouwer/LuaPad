@@ -185,6 +185,7 @@ Screens/Events.lua
 Screens/Trash.lua
 Screens/Import.lua
 Screens/Group.lua
+Changelog.lua
 Screens/WhatsNew.lua
 Window/Palette.lua
 Extras/CodeAssist/Lint.lua
