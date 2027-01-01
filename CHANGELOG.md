@@ -1,7 +1,12 @@
 # Changelog
 Written by the release pipeline from the commits; see `CONTRIBUTING.md`.
 
-## [Unreleased](https://github.com/jordinbrouwer/LuaPad/compare/2.4.0...main)
+## [Unreleased](https://github.com/jordinbrouwer/LuaPad/compare/2.4.1...main)
+
+## [2.4.1 (2027-01-01)](https://github.com/jordinbrouwer/LuaPad/releases/tag/2.4.1)
+
+### Fixed
+- Share a snippet without the icon it had before its steps. ([83b24b2](https://github.com/jordinbrouwer/LuaPad/commit/83b24b2d52dfbaee21d85c10a21fcc834433ba2d))
 
 ## [2.4.0 (2027-01-01)](https://github.com/jordinbrouwer/LuaPad/releases/tag/2.4.0)
 
