@@ -119,7 +119,11 @@ function UI.FitRow(el, p, frame, w)
   local room, tall, grow = w - (p.pad or 0) - (p.padEnd or 0), 0, nil
   for i, kid in ipairs(el.shown) do
     if i > 1 then room = room - Gap(el, kid) end
-    if kid.p.grow then grow = kid else room = room - kid.frame:GetWidth() end
+    if kid.p.grow then grow = kid else
+      local kw = kid.frame:GetWidth()
+      kid:Fit(kw) -- the game does not draw a frame without a height, nor what is anchored to it
+      room = room - kw
+    end
   end
   if grow then tall = grow:Fit(room) end
   return math.max(p.least or 0, math.ceil(tall) + 2 * p.top)
