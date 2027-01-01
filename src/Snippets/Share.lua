@@ -12,7 +12,9 @@ local function ExportData(snippet, withChars)
   local data = { name = snippet.name or "", code = snippet.code or "" }
   data.load = Share.CleanLoad(snippet.load, withChars or false)
   if type(snippet.note) == "string" and snippet.note ~= "" then data.note = snippet.note end
-  if snippet.icon ~= nil then data.icon = snippet.icon end
+  -- A snippet from the steps shows the icon of its steps (List.OwnIcon): one beside it is left from before, and luapad.com would show it.
+  -- A backup of everything (withChars) keeps it.
+  if snippet.icon ~= nil and (snippet.mode ~= "simple" or withChars) then data.icon = snippet.icon end
   if snippet.color then data.color = snippet.color end
   if snippet.mode == "simple" then
     data.mode = "simple"
