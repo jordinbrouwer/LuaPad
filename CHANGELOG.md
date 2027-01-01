@@ -1,7 +1,12 @@
 # Changelog
 Written by the release pipeline from the commits; see `CONTRIBUTING.md`.
 
-## [Unreleased](https://github.com/jordinbrouwer/LuaPad/compare/2.3.1...main)
+## [Unreleased](https://github.com/jordinbrouwer/LuaPad/compare/2.4.0...main)
+
+## [2.4.0 (2027-01-01)](https://github.com/jordinbrouwer/LuaPad/releases/tag/2.4.0)
+
+### Added
+- Choose any zone or place, with suggestions while you type and a button for where you are, and only see the cities of your game. ([3fd7c3d](https://github.com/jordinbrouwer/LuaPad/commit/3fd7c3d97d06ab56d18c3e200d378fe23c5c8ab7))
 
 ## [2.3.1 (2027-01-01)](https://github.com/jordinbrouwer/LuaPad/releases/tag/2.3.1)
 

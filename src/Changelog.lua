@@ -1,5 +1,8 @@
 -- Written by the release pipeline from CHANGELOG.md.
 LuaPad.Changelog = {
+  { "2.4.0", "1 Jan 2027", {
+    { "New", "Choose any zone or place, with suggestions while you type and a button for where you are, and only see the cities of your game." },
+  } },
   { "2.3.1", "1 Jan 2027", {
     { "Fixed", "Show the text on the What's new page again." },
   } },
