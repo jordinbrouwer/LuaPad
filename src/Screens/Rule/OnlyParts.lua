@@ -68,11 +68,11 @@ function Parts.OnlyParts()
     P(Ld, "Instance type", "instance", "multi", { items = places }),
     H(P(Ld, "Difficulty", "difficulty", "multi", { items = Parts.L("LOAD_DIFFICULTIES"), list = true }), "difficulty"),
     P(Ld, "In a boss fight", "encounter", "choice", { items = ANY_YES_NO, default = "any" }),
-    List(Ld, "Zone names", "zones", "text", { placeholder = "Names, with commas" }),
+    List(Ld, "Zone names", "zones", "text", { placeholder = "Names, with commas", suggest = Parts.PlaceSuggester("any", true) }),
     H(List(Ld, "Dungeon or raid IDs", "instanceIds", "text"), "instanceIds"),
     List(Ld, "Boss fight IDs", "encounterIds", "text"),
-    H(List(Ld, "Map IDs", "mapIds", "text"), "mapIds"),
-    H(List(Ld, "Name above the minimap", "minimap", "text"), "minimap"),
+    H(List(Ld, "Map IDs", "mapIds", "text", { suggest = Parts.PlaceSuggester("map", true) }), "mapIds"),
+    H(List(Ld, "Name above the minimap", "minimap", "text", { suggest = Parts.PlaceSuggester("any", true) }), "minimap"),
     H(List(Ld, "Zone group IDs", "zoneGroups", "text"), "zoneGroups"),
   }
   local when = {

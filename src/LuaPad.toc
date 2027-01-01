@@ -147,6 +147,7 @@ UI/Components.lua
 Screens/Rule/State.lua
 Screens/Canvas.lua
 Screens/IconPicker.lua
+Screens/Rule/Places.lua
 Screens/Rule/WhenParts.lua
 Screens/Rule/ShowCore.lua
 Screens/Rule/ShowParts.lua

@@ -237,6 +237,11 @@ local DESCRIBE = {
   event = function(t)
     if t.event == "timer" then return Line("%s seconds have passed", { Txt(t.seconds, "a few"), "seconds" }) end
     if t.event == "cast" then return Line("I cast %s", { Txt(t.spell) and ("spell " .. Txt(t.spell)) or "a spell", "spell" }) end
+    if t.event == "zone" and Txt(t.zone) then return Line("I enter %s", { Txt(t.zone), "zone" }) end
+    if t.event == "city" then
+      local city = B.FindCity(t.city)
+      return Line("I enter %s", { city and (city.value == "any" and "a major city" or city.label) or Txt(t.city), "city" })
+    end
     local item = Find(B.EVENT_KEYS, t.event)
     if item then return Line("%s", { Low(item.label), "event" }) end
     return Line("the event %s happens", { Txt(t.event, "?"), "event" })
@@ -276,7 +281,7 @@ local CORE = {
   class = "classes specs", role = "roles", stance = "forms when", stat = "stat op value", xp = "what op percent",
   money = "op value", currency = "currency op value", rep = "faction op standing", item = "item",
   equipped = "text what setId pieces", itemcount = "item op value", enchant = "hand when", durability = "what op percent",
-  bags = "op value", location = "names invert", event = "event spell resource city seconds", chat = "text from",
+  bags = "op value", location = "names invert", event = "event spell resource zone city seconds", chat = "text from",
   code = "code",
 }
 

@@ -9,15 +9,24 @@ local Ev = LP.Aura.Triggers.Ev
 local Moment = LP.Aura.Triggers.Moment
 local Remain = LP.Aura.Triggers.Remain
 local ZONE_EVENTS = { "ZONE_CHANGED", "ZONE_CHANGED_INDOORS", "ZONE_CHANGED_NEW_AREA", "PLAYER_ENTERING_WORLD" }
+T.ZONE_EVENTS = ZONE_EVENTS
+
+function T.Where()
+  local zone = (GetRealZoneText and GetRealZoneText()) or (GetZoneText and GetZoneText()) or ""
+  return zone, GetSubZoneText and GetSubZoneText() or "", C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")
+end
+
+-- In a dungeon the two can differ: Deadmines and The Deadmines.
+local function InZone(list)
+  return InList(list, nil, (T.Where())) or InList(list, nil, GetZoneText and GetZoneText())
+end
 
 T.types.location = {
   events = function() return Ev(unpack(ZONE_EVENTS)) end,
   read = function(t)
-    local zone = (GetRealZoneText and GetRealZoneText()) or (GetZoneText and GetZoneText()) or ""
-    local sub = GetSubZoneText and GetSubZoneText() or ""
-    local map = C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")
+    local zone, sub, map = T.Where()
     local zones, subs, maps = List(t.names), List(t.subzones), List(t.maps)
-    local on = (#zones == 0 or InList(zones, nil, zone)) and (#subs == 0 or InList(subs, nil, sub))
+    local on = (#zones == 0 or InZone(zones)) and (#subs == 0 or InList(subs, nil, sub))
       and (#maps == 0 or InList(maps, map, nil))
     return { active = on and true or false, name = sub ~= "" and sub or zone, zone = zone, subzone = sub, value = map }
   end,
@@ -70,14 +79,17 @@ T.types.event = {
   read = function(t, mem, event, ...)
     local key = t.event
     if key == "city" then
-      local maps = {}
-      for _, id in ipairs(LP.Builder.CityMaps(t.city)) do maps[id] = true end
-      local now, before = InCity(maps), mem.inCity
+      local city, maps = LP.Builder.FindCity(t.city), {}
+      for _, id in ipairs(city and LP.Builder.CityMaps(city.value) or {}) do maps[id] = true end
+      local zone, sub = T.Where()
+      if not city and zone == "" then return Remain(mem) end -- while the game loads it does not say where you are
+      local there = not city and List(t.city)
+      local now, before = city and InCity(maps) or there and (InList(there, nil, sub) or InZone(there)) or false, mem.inCity
       mem.inCity = now
       local isLogin, isReload = ...
       -- Logging in inside a city is not entering it.
       local quiet = event == nil or (event == "PLAYER_ENTERING_WORLD" and (isLogin or isReload))
-      if now and before == false and not quiet then return Moment(t, Label(LP.Builder.CITIES, t.city)) end
+      if now and before == false and not quiet then return Moment(t, city and city.label or InList(there, nil, sub) and sub or zone) end
       return Remain(mem)
     end
     if event == nil or event == "EXPIRE" then
@@ -109,6 +121,11 @@ T.types.event = {
       mem.prev = cur
       if prev and cur > prev then return Moment(t, res.label, nil, { value = cur }) end
       return nil
+    end
+    local zones = key == "zone" and List(t.zone) or {}
+    if #zones > 0 then
+      local zone = T.Where()
+      return InZone(zones) and Moment(t, zone) or nil
     end
     return Moment(t, Label(LP.Builder.TRIGGERS, key))
   end,

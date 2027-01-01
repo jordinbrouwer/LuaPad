@@ -38,7 +38,7 @@ local function Sug()
     self.sel = i
     for j, r in ipairs(self.rows) do
       r:Choose(j == i)
-      local c = j == i and C.lime or C.ink
+      local c = j == i and C.lime or self.list[j] and self.list[j].head and C.dim or C.ink
       r.text:SetTextColor(c[1], c[2], c[3], 1)
     end
   end
@@ -61,6 +61,7 @@ local function Sug()
         r:ClearAllPoints()
         r:SetPoint("TOPLEFT", 5, -5 - (i - 1) * SUG_H)
         r:SetPoint("TOPRIGHT", -5, -5 - (i - 1) * SUG_H)
+        r:EnableMouse(not it.head)
         r.text:SetText(it.label or "")
         r.tag:SetText(it.tag or "")
         r.icon:SetShown(it.icon ~= nil)
@@ -71,7 +72,7 @@ local function Sug()
     self:SetSize(w, #list * SUG_H + 10 + (list.note and 20 or 0))
     K.Place(self, owner)
     self:Show()
-    self:Select(1)
+    self:Select(not list.free and 1 or nil)
     K.FirstTip(self, "suggest", "Up and Down to choose, Enter to take it")
   end
   return sug
@@ -83,6 +84,7 @@ function Suggest.Open(owner, list) Sug():Open(owner, list) end
 function Suggest.IsOpen(owner) return sug ~= nil and sug:IsShown() and sug.owner == owner end
 function Suggest.Hide() if sug then sug:Hide() end end
 function Suggest.Count() return sug.list and #sug.list or 0 end
+function Suggest.Chosen() return sug.sel ~= nil and Suggest.Count() > 0 end
 function Suggest.Same(text)
   local it = sug.list and sug.list[sug.sel or 1]
   return it ~= nil and tostring(it.value or it.label):lower() == strtrim(text or ""):lower()
@@ -90,5 +92,10 @@ end
 function Suggest.Take() sug:Pick(sug.sel or 1) end
 function Suggest.Move(down)
   local n = math.max(1, Suggest.Count())
-  if down then sug:Select((sug.sel or 0) % n + 1) else sug:Select(((sug.sel or 1) - 2) % n + 1) end
+  local at = sug.sel or down and 0 or 1
+  for _ = 1, n do
+    at = (down and at or at - 2) % n + 1
+    if not (sug.list[at] and sug.list[at].head) then break end
+  end
+  sug:Select(at)
 end

@@ -46,7 +46,7 @@ function K.Input(parent, width, get, set, numeric, placeholder, iconFor, suggest
     if e:HasFocus() then e:ClearFocus() else commit() end
   end
   e:SetScript("OnEnterPressed", function(self)
-    if Suggest.IsOpen(f) and Suggest.Count() > 0 then
+    if Suggest.IsOpen(f) and Suggest.Chosen() then
       local same = Suggest.Same(self:GetText())
       Suggest.Take()
       if not f.onEnter then return end
@@ -79,8 +79,10 @@ function K.Input(parent, width, get, set, numeric, placeholder, iconFor, suggest
   function f:Suggest()
     local ok, list = pcall(suggest, e:GetText() or "")
     list = ok and type(list) == "table" and list or {}
-    local out = { unpack(list, 1, math.min(#list, Suggest.MAX)) }
-    out.note = list.note or (#list > Suggest.MAX and (#list - Suggest.MAX) .. " more: keep typing to find them") or nil
+    local max = list.max or Suggest.MAX
+    local out = { unpack(list, 1, math.min(#list, max)) }
+    out.free = list.free
+    out.note = list.note or (#list > max and (#list - max) .. " more: keep typing to find them") or nil
     Suggest.Open(f, out)
   end
   local natural = f:GetWidth()

@@ -93,11 +93,14 @@ local SHORT = { names = "Name", spell = "Spell", spells = "Spells", item = "Item
 
 local function TriggerField(i, f, short)
   local root = TriggerRoot(i)
-  local label = short and SHORT[f.key] or f.label
+  local label = short and not f.place and SHORT[f.key] or f.label
   local s = P(root, label, f.key, KIND[f.kind] or "text", { items = f.items, help = f.help, min = f.min, max = f.max,
     width = (f.kind == "text" or f.kind == "spell") and 220 or nil, select = true,
     iconFor = SPELLISH[f.key] and (f.kind == "text" or f.kind == "spell") and SpellIcon or nil })
-  if SEARCH_KIND[f.key] and (s.kind == "text" or (f.kind == "item" and s.kind == "number")) then
+  if f.place then
+    local get, set = s.get, s.set
+    s.kind, s.make = "custom", function(parent) return Parts.PlaceControl(parent, f.place, f.many, get, set) end
+  elseif SEARCH_KIND[f.key] and (s.kind == "text" or (f.kind == "item" and s.kind == "number")) then
     local numeric, get, set = s.kind == "number", s.get, s.set
     s.kind = "custom"
     s.make = function(parent)
@@ -161,7 +164,7 @@ local function TriggerFields(i, def, core)
       local s = pair and CompareField(i, f, nf, core ~= nil) or TriggerField(i, f, core ~= nil)
       if not core or main or s.show() and F.IsChanged(s) then
         out[#out + 1] = s
-        n = n + (main and 1 or 0)
+        n = n + (main and s.show() and 1 or 0)
       end
     end
     at = at + (pair and 2 or 1)

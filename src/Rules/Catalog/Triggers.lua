@@ -281,8 +281,9 @@ B.TRIGGER_TYPES = {
     defaults = { type = "bags", op = "<", value = 5 }, props = Props("value max percent"), validate = function(t) return NeedValue(t) end },
 
   { value = "location", label = "Where I am", group = "World and group", fields = {
-      F("names", "Zones (with commas)", "text"), F("subzones", "Places in a zone (with commas)", "text"),
-      F("maps", "Map IDs (with commas)", "text"),
+      F("names", "Zones", "text", nil, { place = "zone", many = true, help = "More than one? Put commas between them." }),
+      F("subzones", "Places in a zone", "text", nil, { place = "place", many = true, help = "More than one? Put commas between them." }),
+      F("maps", "Map IDs", "text", nil, { place = "map", many = true, help = "More than one? Put commas between them." }),
     }, defaults = { type = "location", names = "", subzones = "", maps = "" }, props = Props("name zone subzone value"),
     validate = function(t)
       if Blank(t.names) and Blank(t.subzones) and Blank(t.maps) then return "type a zone, a place or a map number." end
@@ -293,7 +294,8 @@ B.TRIGGER_TYPES = {
       F("event", "What", "choice", B.EVENT_KEYS),
       F("spell", "Spell ID", "spell", nil, { showIf = { event = "cast" } }),
       F("resource", "Resource", "choice", B.RESOURCES, { showIf = { event = "resource_gain" } }),
-      F("city", "City", "choice", B.CITIES, { showIf = { event = "city" } }),
+      F("zone", "Zone", "text", nil, { place = "zone", showIf = { event = "zone" } }),
+      F("city", "Place", "text", nil, { place = "city", showIf = { event = "city" } }),
       F("seconds", "Every (seconds)", "number", nil, { min = 1, showIf = { event = "timer" } }),
       DURATION,
     }, defaults = { type = "event", event = "combat_start", duration = 5 }, props = Props("remaining name value") },

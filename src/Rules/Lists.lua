@@ -93,7 +93,7 @@ B.TRIGGERS = {
   { value = "world", label = "A loading screen ends", event = "PLAYER_ENTERING_WORLD" },
   { value = "login", label = "I log in or reload", event = "PLAYER_LOGIN" },
   { value = "zone", label = "I change zone", event = "ZONE_CHANGED_NEW_AREA" },
-  { value = "city", label = "I enter a city..." },
+  { value = "city", label = "I enter a city or place..." },
   { value = "target", label = "I change target", event = "PLAYER_TARGET_CHANGED" },
   { value = "mount", label = "I mount or dismount", event = "PLAYER_MOUNT_DISPLAY_CHANGED" },
   { header = "Group and chat" },
