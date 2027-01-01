@@ -1,5 +1,8 @@
 -- Written by the release pipeline from CHANGELOG.md.
 LuaPad.Changelog = {
+  { "2.3.1", "1 Jan 2027", {
+    { "Fixed", "Show the text on the What's new page again." },
+  } },
   { "2.3.0", "30 Dec 2026", {
     { "New", "Show everything that changed since the version you had in What's new." },
   } },

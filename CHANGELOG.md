@@ -1,7 +1,12 @@
 # Changelog
 Written by the release pipeline from the commits; see `CONTRIBUTING.md`.
 
-## [Unreleased](https://github.com/jordinbrouwer/LuaPad/compare/2.3.0...main)
+## [Unreleased](https://github.com/jordinbrouwer/LuaPad/compare/2.3.1...main)
+
+## [2.3.1 (2027-01-01)](https://github.com/jordinbrouwer/LuaPad/releases/tag/2.3.1)
+
+### Fixed
+- Show the text on the What's new page again. ([0f03f75](https://github.com/jordinbrouwer/LuaPad/commit/0f03f75f680622933cdfca5414a7280cbd581d19))
 
 ## [2.3.0 (2026-12-30)](https://github.com/jordinbrouwer/LuaPad/releases/tag/2.3.0)
 
